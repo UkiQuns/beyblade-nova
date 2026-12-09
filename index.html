@@ -1,4 +1,39 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+  /* encyclopedia tabs, abilities and arenas */
+  .ey-tabs { display:flex; gap:6px; flex-wrap:wrap; margin-left:6px; }
+  .ey-tab { padding:7px 14px; border-radius:99px; border:1px solid var(--line); background:var(--panel); color:var(--fg); font:inherit; font-size:13px; cursor:pointer; }
+  .ey-tab:hover { background:var(--panel-hi); }
+  .ey-tab[aria-pressed="true"] { border-color:var(--bey); background:var(--panel-hi); font-weight:700; }
+  .ey-tab:focus-visible { outline:2px solid var(--bey); outline-offset:2px; }
+  #ency:not([data-tab="bey"]) .ey-body, #ency:not([data-tab="bey"]) #eyCount, #ency:not([data-tab="bey"]) #eyHeadName, #ency:not([data-tab="bey"]) .ey-head .ey-count[aria-hidden] { display:none !important; }
+  .ey-page { flex:1; min-height:0; overflow-y:auto; padding:20px 18px 30px; }
+  .ey-page[hidden] { display:none !important; }
+  .ey-page-in { max-width:920px; margin:0 auto; display:flex; flex-direction:column; gap:12px; }
+  .ey-page-in > p.lead { margin:0 0 4px; color:var(--mute); font-size:14px; line-height:1.5; }
+  .ab-card { display:flex; align-items:flex-start; gap:16px; padding:14px 16px; border-radius:16px; border:1px solid var(--tc, var(--line)); background:var(--panel); }
+  .ab-ico { flex:none; width:112px; display:flex; flex-wrap:wrap; gap:4px; align-content:flex-start; justify-content:center; }
+  .ab-ico canvas { width:54px; height:54px; display:block; }
+  .ab-ico.one canvas { width:104px; height:104px; }
+  .ab-ico .aw { width:104px; height:104px; border-radius:50%; display:grid; place-items:center; font-size:46px; color:var(--tc); border:3px solid var(--tc); box-shadow:0 0 24px color-mix(in srgb, var(--tc) 45%, transparent); }
+  .ab-txt h4 { margin:0 0 2px; font-size:18px; color:var(--tc, var(--fg)); }
+  .ab-txt small { display:block; margin-bottom:6px; color:var(--mute); font-size:12px; }
+  .ab-txt p { margin:0; font-size:14px; line-height:1.55; }
+  .ar-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:12px; }
+  .ar-card { display:flex; flex-direction:column; gap:8px; padding:16px; border-radius:16px; border:1px solid var(--line); background:var(--panel); }
+  .ar-card svg { width:100%; max-width:210px; height:auto; align-self:center; display:block; }
+  .ar-card h4 { margin:2px 0 0; font-size:19px; }
+  .ar-card p { margin:0; font-size:14px; line-height:1.5; }
+  .ar-card .ar-note { color:var(--mute); font-size:13px; }
+  .ar-card ul { margin:0; padding-left:18px; font-size:13px; line-height:1.55; }
+  .ar-card .ey-go { align-self:flex-start; margin-top:4px; }
+  /* picture of a bey in the middle of the dialogue */
+  .dlg-bey { position:absolute; left:50%; top:44%; transform:translate(-50%,-50%); z-index:2; display:flex; flex-direction:column; align-items:center; gap:4px; padding:14px 22px 12px; border-radius:20px; background:rgba(14,14,18,.9); border:2px solid var(--bc, #3fd85a); box-shadow:0 0 40px color-mix(in srgb, var(--bc, #3fd85a) 45%, transparent); pointer-events:none; animation:beyIn .35s ease-out; }
+  .dlg-bey[hidden] { display:none !important; }
+  .dlg-bey canvas { width:min(44vw, 250px); aspect-ratio:1; display:block; }
+  .dlg-bey b { font-size:22px; letter-spacing:.06em; color:var(--bc, var(--fg)); }
+  .dlg-bey small { font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--mute); }
+  @keyframes beyIn { from { opacity:0; transform:translate(-50%,-46%) scale(.9); } to { opacity:1; transform:translate(-50%,-50%) scale(1); } }
+</style></head><body>
 <title>Арена X</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -97,6 +132,45 @@
   .app.enter .stage { animation:bbnZoom 1.4s ease backwards; }
   .splash-skip { position:absolute; left:0; right:0; bottom:18px; text-align:center; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:#8fd0ff; opacity:.4; pointer-events:none; }
 
+
+  /* ---- Сюжетные битвы и диалоги ---- */
+  #story { position:absolute; inset:0; z-index:60; display:flex; flex-direction:column; background:radial-gradient(90% 70% at 50% 0%, #1d1a2c 0%, rgba(29,26,44,0) 70%), #0b0d12; color:var(--fg); }
+  #story[hidden], #dlg[hidden], .st-chip[hidden] { display:none !important; }
+  .st-body { flex:1; min-height:0; overflow-y:auto; padding:22px 18px 30px; }
+  .st-list { max-width:760px; margin:0 auto; display:flex; flex-direction:column; gap:12px; }
+  .st-card { display:flex; align-items:stretch; justify-content:space-between; gap:18px; width:100%; box-sizing:border-box; padding:16px 18px; text-align:left; border-radius:16px; border:1px solid var(--line); background:var(--panel); color:var(--fg); cursor:pointer; font:inherit; }
+  .st-card:hover { border-color:#8f7bff; background:var(--panel-hi); }
+  .st-card:focus-visible { outline:2px solid var(--bey); outline-offset:2px; }
+  .st-txt { min-width:0; display:flex; flex-direction:column; gap:7px; }
+  .st-ep { margin:0; font-size:26px; font-weight:800; letter-spacing:.01em; display:flex; align-items:center; gap:10px; }
+  .st-done { font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; padding:4px 9px; border-radius:99px; border:1px solid #3fd85a; color:#6df08a; }
+  .st-card.imp { border-color:#e0a82a; background:linear-gradient(180deg, rgba(224,168,42,.10), rgba(224,168,42,.02)), var(--panel); box-shadow:0 0 0 1px rgba(224,168,42,.25) inset; }
+  .st-card.imp:hover { border-color:#ffc94d; }
+  .st-imp { font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; padding:4px 9px; border-radius:99px; border:1px solid #e0a82a; color:#ffc94d; background:rgba(224,168,42,.12); }
+  .st-start { margin:0; font-size:14px; line-height:1.45; color:#c9cdd6; }
+  .st-start b { color:var(--fg); }
+  .st-goal { font-size:12px; color:var(--mute); }
+  .st-goal b { color:#ffd27a; font-weight:700; }
+  .st-arena { flex:none; width:150px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; color:var(--mute); font-size:11px; letter-spacing:.08em; text-transform:uppercase; }
+  .st-arena svg { width:132px; height:auto; display:block; }
+  #dlg { position:absolute; inset:0; z-index:70; display:flex; flex-direction:column; justify-content:flex-end; background:rgba(5,6,10,.78); backdrop-filter:blur(3px); cursor:pointer; user-select:none; }
+  .dlg-title { position:absolute; top:16px; left:20px; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--mute); }
+  .dlg-skip { position:absolute; top:12px; right:16px; padding:7px 14px; border-radius:99px; border:1px solid var(--line); background:var(--panel); color:var(--fg); font-size:12px; cursor:pointer; }
+  .dlg-stage { flex:1; min-height:0; display:flex; justify-content:space-between; align-items:flex-end; padding:0 8vw 18px; }
+  .dlg-p { display:flex; flex-direction:column; align-items:center; gap:8px; opacity:.38; transform:scale(.9); transition:opacity .2s, transform .2s; }
+  .dlg-p.on { opacity:1; transform:scale(1); }
+  .dlg-av { width:min(26vw, 180px); aspect-ratio:1; border-radius:50%; overflow:hidden; border:4px solid var(--cc); box-shadow:0 0 0 4px rgba(0,0,0,.35), 0 0 34px color-mix(in srgb, var(--cc) 55%, transparent); background:#16181f; display:grid; place-items:center; }
+  .dlg-av img { width:100%; height:100%; object-fit:cover; display:block; }
+  .dlg-av.q { font-size:min(14vw, 96px); font-weight:800; color:var(--cc); }
+  .dlg-pn { font-size:14px; font-weight:800; letter-spacing:.08em; color:var(--cc); }
+  .dlg-box { margin:0 auto 22px; width:min(820px, calc(100% - 32px)); box-sizing:border-box; padding:16px 22px 18px; border-radius:18px; border:2px solid var(--cc, var(--line)); background:rgba(14,14,18,.96); min-height:112px; }
+  .dlg-box b { display:block; margin-bottom:6px; font-size:16px; letter-spacing:.06em; color:var(--cc, var(--fg)); }
+  .dlg-box p { margin:0; font-size:19px; line-height:1.45; min-height:56px; }
+  .dlg-next { display:block; margin-top:8px; text-align:right; font-size:11px; letter-spacing:.1em; color:var(--mute); text-transform:uppercase; }
+  .st-chip { position:absolute; top:182px; left:50%; transform:translateX(-50%); z-index:4; display:flex; align-items:center; gap:10px; padding:6px 8px 6px 14px; border-radius:99px; border:1px solid #8f7bff; background:rgba(14,14,18,.92); font-size:12px; white-space:nowrap; }
+  .st-chip button { padding:5px 10px; border-radius:99px; border:1px solid var(--line); background:var(--panel-hi); color:var(--fg); font-size:11px; cursor:pointer; }
+  @media (max-width: 600px) { .st-card { flex-direction:column; } .st-arena { width:auto; flex-direction:row; } .st-chip { top:auto; bottom:150px; max-width:92%; white-space:normal; } }
+
   /* ---- Энциклопедия ---- */
   #ency { position:absolute; inset:0; z-index:60; display:flex; flex-direction:column; background:radial-gradient(90% 70% at 50% 0%, #1a2230 0%, rgba(26,34,48,0) 70%), #0b0d12; color:var(--fg); }
   #ency[hidden] { display:none !important; }
@@ -182,6 +256,166 @@
 
   .ey-chip.rc { border-color:transparent; color:#111; font-weight:800; background:linear-gradient(90deg,#ff6a72,#ffb04a,#ffe45a,#6fe283,#5fe0ff,#9a8dff,#ff7be8); }
 
+
+/* encyclopedia: arenas in the bey list, live ability demos */
+.ey-btn[hidden], .ey-grp[hidden], .ey-demo[hidden], .ey-view3d[hidden] { display:none !important; }
+.ey-demo { position:relative; flex:1; min-height:260px; overflow:hidden; background:radial-gradient(80% 70% at 50% 40%, #131a26 0%, #07090d 100%); }
+.ey-demo > .stage { position:absolute; inset:0; }
+.ey-demo-cap { position:absolute; left:12px; top:10px; z-index:5; max-width:min(440px, 62%); padding:10px 12px; border-radius:12px; background:rgba(8,10,16,.78); border:1px solid var(--line); backdrop-filter:blur(6px); font-size:12.5px; line-height:1.45; pointer-events:none; }
+.ey-demo-cap b { display:block; margin-bottom:5px; font-size:14px; color:var(--tc, var(--bey)); }
+.ey-demo-cap ol { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:3px; }
+.ey-demo-cap li { display:flex; gap:7px; color:var(--mute); opacity:.55; transition:opacity .2s, color .2s; }
+.ey-demo-cap li::before { content:attr(data-n); flex:none; width:17px; height:17px; border-radius:50%; border:1px solid currentColor; font-size:10px; display:grid; place-items:center; margin-top:1px; }
+.ey-demo-cap li.on { color:var(--fg); opacity:1; }
+.ey-demo-cap li.on::before { background:var(--tc, var(--bey)); border-color:var(--tc, var(--bey)); color:#0b0d12; font-weight:800; }
+.ey-demo-cap li.past { opacity:.8; }
+.ey-demo-bars { position:absolute; right:12px; bottom:10px; z-index:5; width:min(230px, 46%); display:flex; flex-direction:column; gap:6px; padding:8px 10px; border-radius:12px; background:rgba(8,10,16,.78); border:1px solid var(--line); pointer-events:none; font-size:11.5px; }
+.ey-demo-bars[hidden] { display:none; }
+.ey-demo-bars .db { display:grid; grid-template-columns:1fr auto; gap:3px 8px; align-items:center; }
+.ey-demo-bars .db .meter { grid-column:1 / -1; height:6px; }
+.ey-demo-bars .db b { font-variant-numeric:tabular-nums; }
+.ey-demo-row { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.ey-live { padding:8px 12px; border-radius:99px; border:1px solid var(--tc, var(--bey)); background:rgba(255,255,255,.05); color:var(--tc, var(--bey)); font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; }
+.ey-live:hover { background:rgba(255,255,255,.12); }
+.ey-live:focus-visible { outline:2px solid var(--bey); outline-offset:2px; }
+.ey-pick .ar-ico { width:100%; aspect-ratio:1; display:grid; place-items:center; }
+.ey-pick .ar-ico svg { width:92%; height:auto; display:block; }
+.ab-txt .ey-live { margin-top:8px; }
+@media (max-width: 900px) { .ey-demo { flex:none; height:min(62vw, 56vh); min-height:240px; order:1; } .ey-demo-cap { max-width:calc(100% - 24px); } .ey-demo-bars { display:none; } }
+
+/* ===== v2: интерфейс не закрывает арену ===== */
+/* Арена живёт в свободной области: отступы считает layoutStage() */
+.app > .stage { inset:var(--sy-t,0px) var(--sy-r,0px) var(--sy-b,0px) var(--sy-l,0px); }
+.top { left:calc(var(--sy-l,0px) + (100% - var(--sy-l,0px) - var(--sy-r,0px)) / 2); max-width:calc(100% - var(--sy-l,0px) - var(--sy-r,0px) - 24px); }
+.banner { left:calc(var(--sy-l,0px) + (100% - var(--sy-l,0px) - var(--sy-r,0px)) / 2); bottom:16px; max-width:max(220px, min(520px, calc(100% - var(--sy-l,0px) - var(--sy-r,0px) - 480px))); }
+.top .st-chip { position:static; transform:none; max-width:100%; white-space:normal; margin:0; }
+.mini { cursor:pointer; }
+
+/* шапка энциклопедии: вкладки не переносятся */
+.ey-head { flex-wrap:nowrap; min-width:0; }
+.ey-tabs { flex-wrap:nowrap; flex:none; }
+.ey-tab { white-space:nowrap; }
+#eyHeadName { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+@media (max-width:700px) { .ey-head { gap:8px; padding:8px 10px; } .ey-tab { padding:7px 11px; font-size:12px; } #eyHeadName, .ey-head .ey-count[aria-hidden] { display:none !important; } }
+@media (max-width:560px) { .ey-head h2 { display:none; } .ey-tabs { margin-left:0; } }
+
+/* «в действии»: подпись и шаги под ареной, а не поверх неё */
+.ey-demo { display:grid; grid-template-rows:minmax(0,1fr) auto auto; }
+.ey-demo > .stage { position:relative !important; inset:auto !important; grid-row:1; min-height:0; min-width:0; }
+.ey-demo-cap { position:static; grid-row:2; max-width:none; max-height:34vh; overflow-y:auto; margin:0; padding:8px 12px; border:0; border-top:1px solid var(--line); border-radius:0; background:rgba(8,10,16,.94); backdrop-filter:none; pointer-events:auto; }
+.ey-demo-bars { position:static; grid-row:3; width:auto; flex-direction:row; gap:14px; border:0; border-top:1px solid var(--line); border-radius:0; background:rgba(8,10,16,.94); }
+.ey-demo-bars .db { flex:1; }
+
+@media (max-width:900px) {
+  /* энциклопедия целиком помещается в экран, прокручивается только блок описания */
+  #ency { overflow:hidden; }
+  .ey-body { flex:1 1 0 !important; min-height:0; display:flex; flex-direction:column; }
+  .ey-list { flex:none; }
+  .ey-stage { order:1; flex:1 1 0; min-height:0; }
+  .ey-view3d, .ey-demo { flex:1 1 0 !important; height:auto !important; min-height:0 !important; }
+  .ey-ctl { flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; padding:8px 10px; scrollbar-width:none; }
+  .ey-grp { flex:none; }
+  .ey-info { order:3; flex:0 0 auto; max-height:32vh; overflow-y:auto; }
+  .ey-demo-cap { max-height:none; padding:6px 10px; }
+  .ey-demo-cap li:not(.on) { display:none; }
+  .ey-demo-cap b { margin-bottom:3px; font-size:13px; }
+}
+
+/* главный экран на телефоне: компактная шапка, панели беев — нижняя шторка */
+@media (max-width:900px) {
+  .app { --band:84px; }
+  .top { top:6px; gap:6px; width:calc(100% - 16px); max-width:calc(100% - 16px); }
+  .score { padding:4px 14px; gap:10px; }
+  .score b { font-size:30px; } .score .sep { font-size:22px; } .score .who { max-width:90px; font-size:12px; }
+  .tools { flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; max-width:100%; scrollbar-width:none; }
+  .tool { flex:none; white-space:nowrap; }
+  .rules { display:none; }
+  .tab { display:none; }
+  .drawer { top:auto; bottom:var(--band); left:0; right:0; width:auto; max-width:none; max-height:46vh; border:0; border-top:3px solid var(--c1); border-radius:16px 16px 0 0; }
+  .drawer.right { border-top-color:var(--c2); }
+  .lc .drawer.left, .rc .drawer.right { transform:translateY(calc(100% + var(--band))); }
+  .mini { bottom:8px; }
+  .app .mini-1 { left:8px; } .app .mini-2 { right:8px; }
+  .banner { left:50%; bottom:calc(var(--sy-b,0px) - 40px); max-width:92%; }
+}
+
+/* ===== v3: телефон — кнопки управления над миниатюрами, компактные миниатюры ===== */
+.mctl { display:none; }
+@media (max-width:900px) {
+  .mctl { display:block; position:absolute; z-index:4; bottom:calc(8px + var(--mini-h,48px) + 6px); width:calc(50% - 12px); }
+  .mctl-1 { left:8px; } .mctl-2 { right:8px; }
+  .mctl .keys { gap:5px; }
+  .mctl .key { padding:5px 7px; gap:6px; font-size:10.5px; line-height:1.1; border-radius:9px; background:var(--panel); }
+  .mctl .cap { width:22px; height:22px; font-size:12px; border-radius:6px; }
+  .mctl .key.aw .cap.wide { padding:0 6px; }
+  .app .mini { width:calc(50% - 12px); gap:7px; padding:5px 8px 5px 5px; border-radius:12px; }
+  .app .mini canvas { width:36px; height:36px; }
+  .mini b { font-size:13px; }
+  .mini span { margin:1px 0 4px; font-size:10.5px; }
+  .mini .meter { height:6px; }
+}
+
+/* ===== v4: компактная верхняя панель на телефоне: счёт + кнопка меню ===== */
+#tMenu { display:none; }
+@media (max-width:900px) {
+  .top { flex-direction:row; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px; top:max(6px, env(safe-area-inset-top, 0px)); }
+  .score { padding:2px 12px; gap:8px; border-radius:16px; }
+  .score b { font-size:22px; min-width:.6em; } .score .sep { font-size:16px; }
+  .score .who { max-width:84px; font-size:11px; }
+  #tMenu { display:grid; place-items:center; flex:none; width:34px; height:34px; padding:0; font-size:17px; line-height:1; border-radius:50%; border:1px solid var(--line); background:var(--panel); color:var(--fg); cursor:pointer; }
+  .top.menu #tMenu { border-color:var(--bey); color:var(--bey); }
+  .top .tools { display:none; }
+  .top.menu .tools { display:flex; position:absolute; top:calc(100% + 6px); left:0; right:0; flex-wrap:wrap; justify-content:center; overflow:visible; padding:8px; gap:6px; background:var(--panel); border:1px solid var(--line); border-radius:14px; box-shadow:0 8px 24px rgba(0,0,0,.5); }
+  .top .st-chip { flex:1 1 100%; justify-content:center; }
+}
+
+/* ===== v5: красивая нижняя шторка выбора бея (телефон) ===== */
+.sheet-x { display:none; }
+@media (max-width:900px) {
+  .app .drawer { padding:0 14px calc(12px + env(safe-area-inset-bottom, 0px)); gap:8px; max-height:50vh; background:linear-gradient(180deg, rgba(36,36,46,.97), rgba(16,16,20,.98)); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border:0; border-top:2px solid var(--c1); border-radius:22px 22px 0 0; box-shadow:0 -12px 32px rgba(0,0,0,.55); }
+  .app .drawer.right { border-top-color:var(--c2); }
+  .drawer .dh { order:0; position:sticky; top:0; z-index:2; align-items:center; margin:0 -14px; padding:18px 14px 8px; background:rgba(24,24,30,.97); border-radius:20px 20px 0 0; }
+  .drawer .dh::before { content:''; position:absolute; top:7px; left:50%; width:40px; height:4px; margin-left:-20px; border-radius:3px; background:#5c5c68; }
+  .drawer .dh h2 { font-size:19px; }
+  .drawer .dh span { display:none; }
+  .sheet-x { display:grid; place-items:center; width:32px; height:32px; padding:0; border-radius:50%; border:1px solid var(--line); background:var(--panel-hi); color:var(--fg); font-size:15px; line-height:1; cursor:pointer; }
+  .drawer > div:nth-of-type(2) { display:contents; }
+  .drawer > div:nth-of-type(3), .drawer .hint, .drawer .sub { display:none; }
+  .drawer .spec { order:1; margin:0; font-size:12px; color:var(--mute); }
+  .drawer .picks { order:2; grid-template-columns:repeat(4, 1fr); gap:6px; }
+  .drawer .linehd { font-size:10px; margin-top:4px; }
+  .drawer .pick { padding:4px 2px 6px; font-size:10.5px; border-radius:12px; background:rgba(255,255,255,.06); }
+  .drawer .pick[aria-pressed="true"] { background:color-mix(in srgb, var(--tc) 16%, #1a1a20); border-color:var(--tc); box-shadow:0 0 14px color-mix(in srgb, var(--tc) 38%, transparent); }
+  .drawer .save { width:20px; height:20px; top:2px; right:2px; border-radius:6px; }
+  .drawer .save svg { width:12px; height:12px; }
+}
+
+/* ===== v6: компактный интерфейс на ПК ===== */
+@media (min-width:901px) {
+  .app { --dw:256px; }
+  .top { flex-direction:row; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px; top:8px; }
+  .score { padding:3px 16px; gap:10px; border-radius:16px; }
+  .score b { font-size:26px; } .score .sep { font-size:18px; } .score .who { max-width:110px; font-size:12px; }
+  #tMenu { display:grid; place-items:center; flex:none; width:36px; height:36px; padding:0; font-size:18px; line-height:1; border-radius:50%; border:1px solid var(--line); background:var(--panel); color:var(--fg); cursor:pointer; }
+  #tMenu:hover { border-color:var(--fg); }
+  .top.menu #tMenu { border-color:var(--bey); color:var(--bey); }
+  .rules { display:none; }
+  .top .tools { display:none; }
+  .top.menu .tools { display:flex; position:absolute; top:calc(100% + 6px); left:50%; transform:translateX(-50%); width:max-content; max-width:min(560px, 92vw); flex-wrap:wrap; justify-content:center; padding:8px; gap:6px; background:var(--panel); border:1px solid var(--line); border-radius:14px; box-shadow:0 8px 24px rgba(0,0,0,.5); }
+  .top .st-chip { flex:1 1 100%; justify-content:center; }
+  .drawer { padding:12px; gap:10px; }
+  .dh h2 { font-size:19px; }
+  .drawer .sub, .drawer .hint { display:none; }
+  .picks { gap:6px; }
+  .pick { padding:4px 2px 5px; font-size:11px; }
+  .readout b { font-size:22px; }
+  .key { padding:7px 9px; font-size:12px; }
+  .mini { width:176px; padding:5px 10px 5px 6px; }
+  .mini canvas { width:44px; height:44px; }
+  .mini b { font-size:14px; } .mini span { margin:1px 0 5px; font-size:11px; }
+}
+
+@media (max-width:900px) { .app .drawer { max-height:var(--sheet-max, 46vh); } }
 </style>
 
 <div class="app" id="app">
@@ -191,7 +425,7 @@
 
   <div class="top">
     <div class="score" role="group" aria-label="Счёт матча"><span class="who" id="n1" style="color:var(--c1)"></span><b id="sc1" style="color:var(--c1)">0</b><span class="sep">:</span><b id="sc2" style="color:var(--c2)">0</b><span class="who" id="n2" style="color:var(--c2)"></span></div>
-    <div class="tools" role="group" aria-label="Матч и арена"><button class="tool" id="tNew" type="button">Новый матч</button><button class="tool" id="tBot" type="button" aria-pressed="false">Бей 2 — бот</button><button class="tool" id="tMute" type="button">Звук: вкл</button><button class="tool" id="tEncy" type="button" aria-expanded="false" aria-controls="ency">Энциклопедия</button><button class="tool" id="tSplash" type="button">Заставка</button><span class="tools" id="arenaPick" role="group" aria-label="Выбор арены"></span><span id="arenaSpec" hidden></span></div>
+    <div class="tools" role="group" aria-label="Матч и арена"><button class="tool" id="tNew" type="button">Новый матч</button><button class="tool" id="tBot" type="button" aria-pressed="false">Бей 2 — бот</button><button class="tool" id="tMute" type="button">Звук: вкл</button><button class="tool" id="tEncy" type="button" aria-expanded="false" aria-controls="ency">Энциклопедия</button><button class="tool" id="tStory" type="button" aria-expanded="false" aria-controls="story">Сюжет</button><button class="tool" id="tSplash" type="button">Заставка</button><span class="tools" id="arenaPick" role="group" aria-label="Выбор арены"></span><span id="arenaSpec" hidden></span></div>
     <div class="rules">До 4 очков. Остановка +1, вылет с арены +1.</div>
   </div>
 
@@ -239,25 +473,46 @@
 
   <div class="mini mini-1"><canvas id="mini1" width="128" height="128" role="img" aria-label="Волчок бея 1 сверху"></canvas><div class="mi"><b id="mname1"></b><span id="mkind1"></span><div class="meter" role="img" aria-label="Заряд вращения бея 1"><i id="st1"></i></div></div></div>
   <div class="mini mini-2"><canvas id="mini2" width="128" height="128" role="img" aria-label="Волчок бея 2 сверху"></canvas><div class="mi"><b id="mname2"></b><span id="mkind2"></span><div class="meter" role="img" aria-label="Заряд вращения бея 2"><i id="st2"></i></div></div></div>
+  <div class="mctl mctl-1 p1" id="mctl1"></div><div class="mctl mctl-2 p2" id="mctl2"></div>
   <div class="banner" id="banner" hidden></div>
   <div id="splash" role="img" aria-label="Заставка Beyblade Nova"><canvas id="splashCv" width="1920" height="1080"></canvas><div class="splash-skip">Нажмите, чтобы пропустить</div></div>
 
-  <section id="ency" hidden aria-label="Энциклопедия беев">
-    <header class="ey-head"><h2>Энциклопедия</h2><span class="ey-count" id="eyCount"></span><span class="ey-count" aria-hidden="true">/</span><span class="ey-count" id="eyHeadName" style="color:var(--fg)"></span><button class="ey-close" id="eyClose" type="button" aria-label="Закрыть энциклопедию (Esc)">✕</button></header>
+  <section id="ency" hidden data-tab="bey" aria-label="Энциклопедия беев">
+    <header class="ey-head"><h2>Энциклопедия</h2><div class="ey-tabs" role="group" aria-label="Разделы энциклопедии"><button class="ey-tab" type="button" data-t="bey" aria-pressed="true">Беи</button><button class="ey-tab" type="button" data-t="abil" aria-pressed="false">Способности</button><button class="ey-tab" type="button" data-t="arena" aria-pressed="false">Арены</button></div><span class="ey-count" id="eyCount"></span><span class="ey-count" aria-hidden="true">/</span><span class="ey-count" id="eyHeadName" style="color:var(--fg)"></span><button class="ey-close" id="eyClose" type="button" aria-label="Закрыть энциклопедию (Esc)">✕</button></header>
     <div class="ey-body">
       <nav class="ey-list" id="eyList" aria-label="Список беев"></nav>
       <div class="ey-stage">
         <div class="ey-view3d" id="eyView" tabindex="0" role="img" aria-label="3D-модель бея. Потяните, чтобы повернуть. Стрелки поворачивают и наклоняют, плюс и минус меняют масштаб."><canvas id="eyCv"></canvas><div class="ey-hint">Потяните, чтобы повернуть · колесо или щипок — масштаб</div></div>
+        <div class="ey-demo" id="eyDemo" hidden><div class="ey-demo-cap" id="eyDemoCap"></div><div class="ey-demo-bars" id="eyDemoBars"></div></div>
         <div class="ey-ctl">
-          <div class="ey-grp" role="group" aria-label="Вращение"><button class="ey-btn" id="eyAuto" type="button" aria-pressed="true">Автовращение</button><button class="ey-btn" id="eySpin" type="button">Раскрутить</button></div>
-          <div class="ey-grp" role="group" aria-label="Ракурс"><button class="ey-view" data-angle="top" type="button">Сверху</button><button class="ey-view" data-angle="angle" type="button">Под углом</button><button class="ey-view" data-angle="side" type="button">Сбоку</button></div>
-          <div class="ey-grp" role="group" aria-label="Детали"><button class="ey-view" data-only="" type="button" aria-pressed="true">Целиком</button><button class="ey-view" data-only="blade" type="button" aria-pressed="false">Клинок</button><button class="ey-view" data-only="ratchet" type="button" aria-pressed="false">Рэтчет</button><button class="ey-view" data-only="frame" type="button" aria-pressed="false" style="display:none">Рамка</button><button class="ey-view" data-only="bit" type="button" aria-pressed="false">Бит</button></div>
-          <div class="ey-grp"><button class="ey-btn" id="eyEx" type="button" aria-pressed="false">Разобрать</button><button class="ey-btn" id="eyAw" type="button" aria-pressed="false">Пробуждение</button></div>
+          <div class="ey-grp" role="group" aria-label="Вращение" data-g="rot"><button class="ey-btn" id="eyAuto" type="button" aria-pressed="true">Автовращение</button><button class="ey-btn" id="eySpin" type="button">Раскрутить</button></div>
+          <div class="ey-grp" role="group" aria-label="Ракурс" data-g="angle"><button class="ey-view" data-angle="top" type="button">Сверху</button><button class="ey-view" data-angle="angle" type="button">Под углом</button><button class="ey-view" data-angle="side" type="button">Сбоку</button></div>
+          <div class="ey-grp" role="group" aria-label="Детали" data-g="parts"><button class="ey-view" data-only="" type="button" aria-pressed="true">Целиком</button><button class="ey-view" data-only="blade" type="button" aria-pressed="false">Клинок</button><button class="ey-view" data-only="ratchet" type="button" aria-pressed="false">Рэтчет</button><button class="ey-view" data-only="frame" type="button" aria-pressed="false" style="display:none">Рамка</button><button class="ey-view" data-only="bit" type="button" aria-pressed="false">Бит</button></div>
+          <div class="ey-grp" data-g="exaw"><button class="ey-btn" id="eyEx" type="button" aria-pressed="false">Разобрать</button><button class="ey-btn" id="eyAw" type="button" aria-pressed="false">Пробуждение</button><button class="ey-btn" id="eyAb" type="button" hidden>Способность</button></div>
+          <div class="ey-grp" id="eyModeGrp" role="group" aria-label="Режим" hidden><button class="ey-btn" id="eyMdModel" type="button" aria-pressed="true">Модель</button><button class="ey-btn" id="eyMdLive" type="button" aria-pressed="false">В действии</button></div>
+          <div class="ey-grp" id="eyDemoK" role="group" aria-label="Способность" hidden></div>
+          <div class="ey-grp" id="eyDemoGrp" role="group" aria-label="Показ" hidden><button class="ey-btn" id="eyReplay" type="button">↻ Повторить</button></div>
+          <div class="ey-grp" id="eyDemoAr" role="group" aria-label="Арена показа" hidden></div>
         </div>
       </div>
       <article class="ey-info" id="eyInfo" aria-live="polite"></article>
     </div>
+    <div class="ey-page" id="eyAbil" hidden><div class="ey-page-in" id="eyAbilIn"></div></div>
+    <div class="ey-page" id="eyArenas" hidden><div class="ey-page-in" id="eyArenasIn"></div></div>
   </section>
+
+  <section id="story" hidden aria-label="Сюжетные битвы">
+    <header class="ey-head"><h2>Сюжетные битвы</h2><span class="ey-count" id="stCount"></span><button class="ey-close" id="stClose" type="button" aria-label="Закрыть">✕</button></header>
+    <div class="st-body"><div class="st-list" id="stList"></div></div>
+  </section>
+  <div id="dlg" hidden role="dialog" aria-modal="true" aria-label="Диалог">
+    <div class="dlg-title" id="dlgTitle"></div>
+    <button class="dlg-skip" id="dlgSkip" type="button">Пропустить</button>
+    <div class="dlg-stage" id="dlgStage"></div>
+    <div class="dlg-bey" id="dlgBey" hidden><canvas id="dlgBeyCv" width="300" height="300"></canvas><b id="dlgBeyName"></b><small id="dlgBeyKind"></small></div>
+    <div class="dlg-box" id="dlgBox"><b id="dlgName"></b><p id="dlgText"></p><span class="dlg-next" id="dlgNext">Нажмите, чтобы продолжить ▸</span></div>
+  </div>
+  <div class="st-chip" id="stChip" hidden><span id="stChipTx"></span><button type="button" id="stExit">Выйти из сюжета</button></div>
 
 </div>
 
@@ -718,6 +973,20 @@ window.BBN_UI = { splash: true, ency: false };
       },
     },
     {
+      id: 'sunchronos', kind: 'Время', atk: 1.15, drain: 1, color: '#ffb01f', deep: '#a84a00', avatar: SUN_AVATAR, special: true, chrono: true, amber: true, elRune: '#ffe14a', auraCol: '#ffd23a', spdFill: '#ffe9a0', spdStroke: 'rgba(90,40,0,.88)',
+      palC: '#ff9f1c', palD: '#a8420a',
+      fg: ['#34301f', '#6a6240', '#403a22', '#1c190e'], fg2: ['#58502e', '#807642', '#37301a'], runeSz: 2.1,
+      blade: { name: 'SunChronos', radius: 24, h: 8, teeth: 5, rIn: 16.5 },
+      ratchet: { name: 'Round-60', radius: 15.5, h: 3.5 },
+      bit:   { name: 'Flat', radius: 6.2, h: 5 },
+      theme: {
+        ratSide: ['#8a5f00', '#f2b800'], ratGrad: ['#fffbe8', '#ffe58a', '#f0b400'], ratEdge: '#8a5f00', ratInset: 'rgba(255,250,225,.85)', ratLine1: 'rgba(140,95,0,.65)', ratLine2: 'rgba(140,95,0,.5)', ratHub: '#8a5f00', ratHubLine: 'rgba(255,245,200,.8)',
+        bitTip: ['#9a5a00', '#ffb830'], bitGear: ['#c07000', '#ffd060'], bitTop: '#ffb830', bitLine: '#6a3a00', bitRidge: 'rgba(106,58,0,.7)', bitCenter: '#ffeab0', bitHub: '#b06800',
+        bladeLow: ['#8a4a00', '#ff9a1a'], bladeUp: ['#2a1400', '#5a2e08'], fin: ['#c0661a', '#8a3c06', '#4a1e00'], finLine: '#3a1800', crease: 'rgba(0,0,0,.6)', shade: '0,0,0',
+        ring: ['#b86a00', '#ffb01f', '#6a3400'], ringLine: '#ffe9a0', disc: ['#6a3400', '#2a1200'],
+      },
+    },
+    {
       id: 'saqua', letter: 'S', spdFill: '#aeeaff', spdStroke: 'rgba(3,28,84,.85)', kind: 'Рикошет', atk: 1.05, drain: 0.8, color: '#2cd4ff', deep: '#1f6fe0', avatar: AVATAR,
       el: true, line: 'Evolution Line (I)', bounce: true, frame: '#ff3b4a', frameDeep: '#7a0f1a', metalR: 21, elRune: '#6fe3ff',
       palC: '#1fb2ee', palD: '#1658bd', // inner blue blade (swirl arms): the AquaKnife blue, a bit darker
@@ -779,6 +1048,8 @@ window.BBN_UI = { splash: true, ency: false };
     { id: 'burst', name: 'Burst Stadium', note: 'Чёрная чаша на квадратном основании, чаша больше', kind: 'bowl', skin: 'burst' },
     { id: 'wizard', name: 'Wizard Stadium', note: 'Тёмная серо-зелёная чаша Burst с бирюзово-зелёными магическими кругами; рунное кольцо на ободе арены', kind: 'bowl', skin: 'rune' },
     { id: 'rune', name: 'Rune Stadium', note: 'Копия Wizard Stadium в серых тонах: серые магические круги и руны, рунное кольцо на ободе арены', kind: 'bowl', skin: 'rune', gray: true },
+    { id: 'luminous', name: 'Luminous Stadium', code: 'ES', note: 'Версия Wizard Stadium в цветах Classic Stadium с белыми полупрозрачными магическими кругами и внешней круговой трассой: бей на скорости ×1,5 и выше заскакивает на неё и мчится по кругу, понемногу разгоняясь, пока сам не съедет к центру', kind: 'bowl', skin: 'rune', violet: true, cls: true, loop: true },
+    { id: 'grand', name: 'Grand Stadium', code: 'ES', note: 'Копия Luminous Stadium в стиле Wizard Stadium: переливающиеся магические круги и руны, но в синих неоновых цветах; внешняя круговая трасса разгоняет бей', kind: 'bowl', skin: 'rune', blue: true, loop: true },
   ];
   { // same bowl as arena 1; arena X only adds its square base (drawn at a 1.10 opening, scaled to this opening)
     const x = ARENAS[1], k = ARENAS[0].R1 / 1.10;
@@ -786,7 +1057,7 @@ window.BBN_UI = { splash: true, ency: false };
     x.s = ARENAS[0].s; x.sq = { k, b: 1.30 * k, rho: 0.45 * k };
     x.extX = Math.SQRT2 * (x.sq.b - x.sq.rho) + x.sq.rho; x.topU = Math.max(ARENAS[0].topU, x.extX * 0.6);
   }
-  [ARENAS[2], ARENAS[3], ARENAS[4]].forEach(r => { // Burst, Wizard and Rune Stadium: arena 1 bowl made 12% larger, black floor, rounded square base
+  [ARENAS[2], ARENAS[3], ARENAS[4], ARENAS[5], ARENAS[6]].forEach(r => { // Burst, Wizard and Rune Stadium: arena 1 bowl made 12% larger, black floor, rounded square base
     const k = 1.12;
     Object.keys(ARENAS[0]).forEach(key => { if (!(key in r)) r[key] = ARENAS[0][key]; });
     ['R1', 'R0', 'Rb', 'H', 'extX', 'topU', 'rmax', 'rspeed'].forEach(key => { r[key] = ARENAS[0][key] * k; });
@@ -795,11 +1066,20 @@ window.BBN_UI = { splash: true, ency: false };
     r.camF = 0.92;   // arena 3 is framed closer than the others, which makes its bowl look bigger while it stays fully visible
     r.extX = Math.SQRT2 * (r.sq.b - r.sq.rho) + r.sq.rho; r.topU = Math.max(ARENAS[0].topU * k + 0.15, r.extX * 0.6);
   });
-  [ARENAS[3], ARENAS[4]].forEach(r => { // Wizard Stadium and Rune Stadium extras: rune ring on the rim
+  [ARENAS[3], ARENAS[4], ARENAS[5], ARENAS[6]].forEach(r => { // Wizard Stadium and Rune Stadium extras: rune ring on the rim
     r.rune = true;
     r.slabR = r.R0 * 1.2;   // round base instead of the rounded square, carries a dark rune ring print
     r.extX = r.slabR; r.topU = Math.max(ARENAS[0].topU * 1.12 + 0.15, r.extX * 0.6);
   });
+  [ARENAS[5], ARENAS[6]].forEach(r => { // Luminous, Evolved and Grand Stadium (ES): bowl + an outer looped track on the rim level with a taller outer wall; the arena grows because of it
+    r.RT = r.R0 + 0.12 * r.R1; r.loopR = (r.R1 + r.RT) / 2; r.wallK = 0.4;
+    if (r.skin === 'x') {   // Evolved: League-style square base grown to hug the loop track
+      const b = 1.04 * r.RT, k = b / 1.30; r.sq = { k, b, rho: 0.45 * k };   // same proportions as League Stadium's base
+      r.extX = Math.SQRT2 * (r.sq.b - r.sq.rho) + r.sq.rho;
+    } else { r.slabR = r.RT * 1.16; r.extX = r.slabR; }
+    r.topU = Math.max(r.topU, r.extX * 0.6) + 0.35 * r.H;
+  });
+  const arCode = i => { const c = ARENAS[i].code || 'NS'; return c + '-' + String(ARENAS.slice(0, i + 1).filter(a => (a.code || 'NS') === c).length).padStart(2, '0'); };   // NS = Nova Stadium, ES = Evolution Stadium
   { // Classic Stadium: the bowl is made the same size as Burst Stadium's (League Stadium keeps the original size)
     const c = ARENAS[0], b = ARENAS[2];
     ['R1', 'R0', 'Rb', 'H', 'rmax', 'rspeed'].forEach(key => { c[key] = b[key]; });
@@ -812,7 +1092,7 @@ window.BBN_UI = { splash: true, ency: false };
   let A = ARENAS[0];
   const prof  = u => 0.45 * u * u + 0.55 * Math.pow(u, 5);   // bowl profile, 0 at the centre, 1 at the rim
   const dprof = u => 0.9 * u + 2.75 * Math.pow(u, 4);
-  const K = 0.6;      // vertical squash of the ground plane (isometric view)
+  let K = 0.6;      // vertical squash of the ground plane (isometric view)
   const ZV = 0.8;     // vertical scale for heights
   const ZEX = 1.35;   // height exaggeration for the spinner so its parts stay readable
   let RMAX = A.rmax;  // contact radius at which the blade touches the wall
@@ -1116,6 +1396,7 @@ window.BBN_UI = { splash: true, ency: false };
   const LIGHT_STOPS = [[0, '#6f93cf'], [0.3, '#b3cdef'], [0.55, '#f4f9ff'], [0.78, '#c4d9f6'], [0.93, '#ffffff'], [1, '#a4c0ea']];
   const DARK_STOPS = [[0, '#07030d'], [0.3, '#150a26'], [0.55, '#2e1850'], [0.78, '#1c0e34'], [0.93, '#4a2a80'], [1, '#26103f']];
   const WINE_STOPS = [[0, '#0d0708'], [0.3, '#261a1d'], [0.55, '#52393f'], [0.78, '#372529'], [0.93, '#6f5258'], [1, '#472f34']];
+  const AMBER_STOPS = [[0, '#0e0d08'], [0.3, '#27241a'], [0.55, '#55502f'], [0.78, '#3a3720'], [0.93, '#76703f'], [1, '#4a4528']];
   const WALL_WINE = band([[0, '#120a0b'], [0.3, '#30221f'.replace('1f','25')], [0.6, '#52393f'], [0.9, '#6f5258'], [1, '#3e2a2f']]);
   const WALL_WHITE = band([[0, '#111113'], [0.3, '#2e2e32'], [0.6, '#4c4c50'], [0.9, '#6a6a70'], [1, '#3a3a3e']]);
   function bladePal(B) {
@@ -1123,8 +1404,8 @@ window.BBN_UI = { splash: true, ency: false };
     const c = B.palC || B.color, d = B.palD || B.deep;
     const P = { navy: hexMix(d, '#000000', 0.7), navy2: hexMix(d, '#000000', 0.45), arm0: hexMix(d, '#000000', 0.25), arm1: hexMix(c, d, 0.25), arm2: c, arm3: hexMix(c, '#ffffff', 0.55), streak: hexMix(d, '#ffffff', 0.3) };
     P.wallNavy = band([[0, P.navy], [1, P.navy2]]);
-    P.wallChrome = B.light ? band(LIGHT_STOPS) : B.dark ? band(DARK_STOPS) : B.wine ? band(WINE_STOPS) : band(CHROME_STOPS.map(([t, h]) => [t, h]));
-    P.wallWhite = B.light ? band(LIGHT_STOPS) : B.dark ? band(DARK_STOPS) : B.wine ? WALL_WINE : WALL_WHITE;
+    P.wallChrome = B.light ? band(LIGHT_STOPS) : B.dark ? band(DARK_STOPS) : B.amber ? band(AMBER_STOPS) : B.wine ? band(WINE_STOPS) : band(CHROME_STOPS.map(([t, h]) => [t, h]));
+    P.wallWhite = B.light ? band(LIGHT_STOPS) : B.dark ? band(DARK_STOPS) : B.amber ? band(AMBER_STOPS) : B.wine ? WALL_WINE : WALL_WHITE;
     P.wallArm = band([[0, P.arm0], [0.5, P.arm1], [1, P.arm2]]);
     if (B.metalR) P.wallPlastic = band(B.plastic ? B.plastic.wall.map((h, i) => [i / 2, h]) : [[0, '#0f3fa6'], [0.5, '#2f86ee'], [1, '#8fe0ff']]);
     if (B.frame) { const fc = B.frame, fd = B.frameDeep || '#7a0f1a'; P.fr0 = hexMix(fd, '#000000', 0.25); P.fr1 = hexMix(fc, fd, 0.35); P.fr2 = fc; P.fr3 = hexMix(fc, '#ffffff', B.frameHi == null ? 0.55 : B.frameHi); P.wallFrame = band([[0, P.fr0], [0.5, P.fr1], [1, P.fr2]]); }
@@ -1171,7 +1452,7 @@ window.BBN_UI = { splash: true, ency: false };
   function elRune(g, S, B, fi) {
     const pts = S.finMid, j = Math.floor(pts.length * 0.5), a = pts[j - 1], b = pts[j + 1], q = pts[j];
     const ang = Math.atan2(b[1] - a[1], b[0] - a[0]) - Math.PI / 2, pu = 0.75 + 0.25 * Math.sin(performance.now() / 280 + fi * 2.1);
-    runePath(g, fi * 2 + 1, q[0], q[1], ang, 1.55); glowStroke(g, B.elRune, 1.1, pu);
+    runePath(g, fi * 2 + 1, q[0], q[1], ang, B.runeSz || 1.55); if (B.amber) { g.save(); g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = 1.5; g.strokeStyle = 'rgba(50,16,0,.85)'; g.stroke(); g.restore(); } glowStroke(g, B.elRune, 1.1, pu);
   }
   function finRunes(g, S, B, fi) {
     const pts = S.finMid, pu = 0.75 + 0.25 * Math.sin(performance.now() / 300 + fi * 1.1);
@@ -1356,7 +1637,7 @@ window.BBN_UI = { splash: true, ency: false };
       slicesT(c, ooL, zArm - 1, zt, g => polyPaths(g, S.ctr), B.frame ? P.wallFrame : P.wallWhite, ovSoft, 1.5);
       plate(c, ooL, zt, g => {
         polyPaths(g, S.ctr);
-        g.fillStyle = topGrad(g, B.frame ? [[0, hexMix(B.frame, '#ffffff', 0.3)], [0.45, P.fr2], [1, P.fr0]] : B.light ? [[0, '#ffffff'], [0.5, '#dcebfc'], [1, '#9fc0ee']] : B.dark ? [[0, '#4a2a80'], [0.5, '#24103f'], [1, '#0e0618']] : B.wine ? [[0, '#675157'], [0.5, '#43343a'], [1, '#271b1f']] : [[0, '#5c5c62'], [0.5, '#3c3c40'], [1, '#222225']]); g.fill('evenodd');
+        g.fillStyle = topGrad(g, B.frame ? [[0, hexMix(B.frame, '#ffffff', 0.3)], [0.45, P.fr2], [1, P.fr0]] : B.light ? [[0, '#ffffff'], [0.5, '#dcebfc'], [1, '#9fc0ee']] : B.dark ? [[0, '#4a2a80'], [0.5, '#24103f'], [1, '#0e0618']] : B.amber ? [[0, '#645d3a'], [0.5, '#403b24'], [1, '#25220f']] : B.wine ? [[0, '#675157'], [0.5, '#43343a'], [1, '#271b1f']] : [[0, '#5c5c62'], [0.5, '#3c3c40'], [1, '#222225']]); g.fill('evenodd');
         g.lineJoin = 'round'; g.strokeStyle = B.frame ? 'rgba(60,0,8,.8)' : 'rgba(0,0,0,.5)'; g.lineWidth = 0.4; g.stroke();
         polyPaths(g, S.ctrIn);
         g.strokeStyle = B.frame ? 'rgba(255,200,205,.5)' : 'rgba(200,200,210,.4)'; g.lineWidth = 0.4; g.stroke();
@@ -1417,7 +1698,7 @@ window.BBN_UI = { splash: true, ency: false };
   const ground = (c, z) => { const d = view.dpr; c.setTransform(d * view.a, d * view.b, -d * view.a, d * view.b, d * view.cx, d * (view.cy - (z || 0))); };
   const screen = c => { const d = view.dpr; c.setTransform(d, 0, 0, d, 0, 0); };
   const lwG = px => px / (view.S * 0.8);
-  const bowlZ = rho => A.flat ? 0 : A.H * view.S * prof(rho / A.R1);   // height of the bowl surface, px
+  const bowlZ = rho => A.flat ? 0 : A.H * view.S * prof(Math.min(rho, A.R1) / A.R1);   // height of the bowl surface, px
   const zAt = (x, y) => bowlZ(Math.hypot(x, y));
   const Pz = (x, y) => P(x, y, zAt(x, y));
 
@@ -1435,7 +1716,15 @@ window.BBN_UI = { splash: true, ency: false };
     const { W, H, dpr, S, cx, cy } = view;
     const s = A.s || 1, X = A.skin === 'x', RN = A.skin === 'rune', RL = A.skin === 'burst' || RN;
     // Palette: grey (arena 1) or the arena X look (blue-black ground, violet floor, orange and cyan accents)
-    const P = X ? {
+    const P = A.blue ? {   // Evolved / Grand Stadium: dark navy-grey with blue neon
+      bg: '#050608', bgA: 'rgba(5,6,8,', grid: 'rgba(110,130,155,.07)', slab: ['#050609', '#101319'], slabG: ['#222936', '#080a0e'],
+      wall: ['#080b10', '#2b3544'], ring: ['#59708c', '#3a4a5f', '#232d3b', '#0e131b'], floor: ['#0b1424', '#030509'],
+      tile: ['#04060a', '#122238'], tileLine: 'rgba(0,0,0,.75)',
+    } : A.cls ? {   // Luminous: the same colours as Classic Stadium
+      bg: '#0e0e10', bgA: 'rgba(14,14,16,', grid: 'rgba(175,175,180,.08)', slab: ['#0a0a0c', '#141416'], slabG: ['#1e1e22', '#0e0e10'],
+      wall: ['#121214', '#323236'], ring: ['#74747a', '#505055', '#36363a', '#1e1e21'], floor: ['#46464a', '#1d1d20'],
+      tile: ['#161618', '#424248'], tileLine: 'rgba(24,24,28,.72)',
+    } : X ? {
       bg: '#0b0e13', bgA: 'rgba(11,14,19,', grid: 'rgba(120,150,190,.10)', slab: ['#0c0e12', '#1a1d24'], slabG: ['#2a2e37', '#14161c'],
       wall: ['#1d1a20', '#4a444d'], ring: ['#a8a2ab', '#6c666f', '#47424b', '#2a262e'], floor: ['#26232f', '#0e0d13'],
       tile: ['#0e0d13', '#35313f'], tileLine: 'rgba(190,180,230,.09)',
@@ -1443,6 +1732,10 @@ window.BBN_UI = { splash: true, ency: false };
       bg: '#0a0a0b', bgA: 'rgba(10,10,11,', grid: 'rgba(160,162,170,.06)', slab: ['#0b0b0c', '#1b1b1e'], slabG: ['#38393e', '#161618'],
       wall: ['#101012', '#3a3b3f'], ring: ['#5b5c61', '#3b3c40', '#232326', '#0e0e10'], floor: ['#1d1e21', '#08080a'],
       tile: ['#08080a', '#27282c'], tileLine: 'rgba(170,172,180,.07)',
+    } : RN && A.violet ? {
+      bg: '#08060d', bgA: 'rgba(8,6,13,', grid: 'rgba(130,110,170,.06)', slab: ['#07050b', '#17121f'], slabG: ['#2c2438', '#0d0a13'],
+      wall: ['#0e0c13', '#38333f'], ring: ['#645d73', '#443f52', '#26222f', '#0f0d14'], floor: ['#150f22', '#050309'],
+      tile: ['#050309', '#1b1430'], tileLine: 'rgba(150,120,210,.07)',
     } : RN ? {
       bg: '#050707', bgA: 'rgba(5,7,7,', grid: 'rgba(100,125,118,.06)', slab: ['#040505', '#101514'], slabG: ['#252d2b', '#090c0b'],
       wall: ['#060808', '#222b29'], ring: ['#37433f', '#232c29', '#121816', '#070909'], floor: ['#0d1311', '#030404'],
@@ -1492,7 +1785,7 @@ window.BBN_UI = { splash: true, ency: false };
     if (X) {
       roundedSquare(g, A.sq.b - 0.07 * A.sq.k, A.sq.rho - 0.07 * A.sq.k); g.strokeStyle = 'rgba(255,255,255,.05)'; g.stroke();
       // corner chevrons of arena X
-      const baseCols = ['#c8501a', '#ff8a1f', '#ffc72c'], q = A.sq.k;
+      const baseCols = A.blue ? ['#0d4f94', '#1c9cf0', '#8fe6ff'] : ['#c8501a', '#ff8a1f', '#ffc72c'], q = A.sq.k;
       [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(([sx, sy]) => {
         const ux = sx / Math.SQRT2, uy = sy / Math.SQRT2, vx = -sy / Math.SQRT2, vy = sx / Math.SQRT2;
         const pt = (u, v) => [(ux * u + vx * v) * q, (uy * u + vy * v) * q];
@@ -1508,27 +1801,57 @@ window.BBN_UI = { splash: true, ency: false };
 
     // Arena outer wall
     for (let z = 0; z <= rim; z += 1) {
-      ground(g, z); circPath(g, A.R0); g.fillStyle = mix(P.wall[0], P.wall[1], z / rim); g.fill();
+      ground(g, z); circPath(g, A.RT || A.R0); g.fillStyle = mix(P.wall[0], P.wall[1], z / rim); g.fill();
     }
 
     // Rim top ring (back half here, front half over the spinner)
+    const RO = A.RT || A.R0;
     const ringPass = (c, frontHalf) => {
       c.save();
       screen(c); c.beginPath();
       if (frontHalf) c.rect(0, cyRing, W, H - cyRing); else c.rect(0, 0, W, cyRing);
       c.clip();
-      ground(c, rim); c.beginPath(); c.arc(0, 0, A.R0, 0, TAU); c.arc(0, 0, A.R1, 0, TAU, true);
+      ground(c, rim); c.beginPath(); c.arc(0, 0, RO, 0, TAU); c.arc(0, 0, A.R1, 0, TAU, true);
       screen(c);
-      const gr = c.createLinearGradient(cx - A.R0 * S, cyRing - A.R0 * S * K, cx + A.R0 * S, cyRing + A.R0 * S * K);
+      const gr = c.createLinearGradient(cx - RO * S, cyRing - RO * S * K, cx + RO * S, cyRing + RO * S * K);
       gr.addColorStop(0, P.ring[0]); gr.addColorStop(0.35, P.ring[1]); gr.addColorStop(0.7, P.ring[2]); gr.addColorStop(1, P.ring[3]);
       c.fillStyle = gr; c.fill('evenodd');
+      if (A.loop) {   // Luminous: the whole track is covered with the same hex tiles as the bowl
+        c.save(); ground(c, rim); c.beginPath(); c.arc(0, 0, RO, 0, TAU); c.arc(0, 0, A.R1, 0, TAU, true); c.clip('evenodd');
+        const th = 0.07 * s, tw = Math.sqrt(3) * th, tv = 1.5 * th;
+        c.lineWidth = lwG(0.9); c.strokeStyle = (A.cls || A.blue || X) ? P.tileLine : 'rgba(176,166,208,.15)'; c.lineJoin = 'round';
+        for (let row = -45; row <= 45; row++) for (let col = -45; col <= 45; col++) {
+          const x = col * tw + (row & 1 ? tw / 2 : 0), y = row * tv, rho = Math.hypot(x, y);
+          if (rho < A.R1 - th || rho > RO + th) continue;
+          const t = clamp(0.55 + (rnd(row, col) - 0.5) * 0.18, 0, 1);
+          c.beginPath();
+          for (let k = 0; k < 6; k++) { const an = Math.PI / 3 * k - Math.PI / 6; k ? c.lineTo(x + th * Math.cos(an), y + th * Math.sin(an)) : c.moveTo(x + th * Math.cos(an), y + th * Math.sin(an)); }
+          c.closePath(); c.fillStyle = (A.cls || A.blue || X) ? mix(P.tile[0], P.tile[1], t) : mix('#0b0910', '#2b2637', t); c.fill(); c.stroke();
+        }
+        const edge = c.createRadialGradient(0, 0, A.R1, 0, 0, RO); edge.addColorStop(0, 'rgba(0,0,0,.45)'); edge.addColorStop(0.18, 'rgba(0,0,0,0)'); edge.addColorStop(1, 'rgba(0,0,0,0)');
+        c.beginPath(); c.arc(0, 0, RO, 0, TAU); c.arc(0, 0, A.R1, 0, TAU, true); c.fillStyle = edge; c.fill('evenodd');
+        // two lines on both sides of the magic circle, same style as the grey ring between the circles in the bowl
+        c.strokeStyle = A.blue ? 'rgba(86,130,170,.9)' : X ? 'rgba(108,102,111,.95)' : A.cls ? 'rgba(104,106,112,.95)' : 'rgba(104,80,150,.95)'; c.lineWidth = lwG(2);
+        [-1, 1].forEach(sg => { c.beginPath(); c.arc(0, 0, A.loopR + sg * 0.31 * (RO - A.R1), 0, TAU); c.stroke(); });
+        c.restore();
+      }
       ground(c, rim); c.lineWidth = lwG(1.3);
-      c.beginPath(); c.arc(0, 0, A.R1, 0, TAU); c.strokeStyle = 'rgba(255,255,255,.35)'; c.stroke();
-      c.beginPath(); c.arc(0, 0, A.R0, 0, TAU); c.strokeStyle = 'rgba(0,0,0,.45)'; c.stroke();
+      c.beginPath(); c.arc(0, 0, A.R1, 0, TAU); c.strokeStyle = A.loop ? 'rgba(0,0,0,.5)' : 'rgba(255,255,255,.35)'; c.stroke();
+      c.beginPath(); c.arc(0, 0, RO, 0, TAU); c.strokeStyle = 'rgba(0,0,0,.45)'; c.stroke();
       c.restore();
     };
     ringPass(g, false);
     ringPass(f, true);
+    if (A.loop) {   // Luminous: curb at the old rim edge and a taller outer wall around the loop track
+      const hw = A.wallK * rim;
+      for (let z = rim; z <= rim + hw; z += 1) {
+        const t = (z - rim) / hw;
+        [g, f].forEach((c, k) => { c.save(); screen(c); c.beginPath(); if (k) c.rect(0, cy - z, W, H); else c.rect(0, 0, W, cy - z); c.clip();
+          ground(c, z); c.beginPath(); c.arc(0, 0, A.RT, 0, TAU); c.strokeStyle = k ? mix(P.wall[1], P.wall[0], t) : mix(P.ring[1], P.ring[2], t); c.lineWidth = lwG(1.6); c.stroke(); c.restore(); });
+      }
+      [g, f].forEach((c, k) => { c.save(); screen(c); c.beginPath(); if (k) c.rect(0, cy - rim - hw, W, H); else c.rect(0, 0, W, cy - rim - hw); c.clip();
+        ground(c, rim + hw); c.beginPath(); c.arc(0, 0, A.RT, 0, TAU); c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = lwG(1.8); c.stroke(); c.restore(); });
+    }
 
     // Concave bowl, clipped to the opening of the rim
     g.save();
@@ -1562,7 +1885,7 @@ window.BBN_UI = { splash: true, ency: false };
 
     // White-grey cross lines and rings and centre hole (original look), lying on the bowl
     const ringLine = rho => { g.beginPath(); for (let i = 0; i <= 120; i++) { const an = i / 120 * TAU, p = Pz(rho * Math.cos(an), rho * Math.sin(an)); i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); } };
-    g.strokeStyle = X ? 'rgba(224,120,42,.9)' : RN ? (A.gray ? 'rgba(104,106,112,.95)' : 'rgba(60,84,76,.95)') : RL ? 'rgba(70,235,205,.95)' : 'rgba(84,8,16,.95)'; g.lineWidth = RN ? 2 : 1.6;
+    g.strokeStyle = X ? (A.blue ? 'rgba(60,190,255,.9)' : 'rgba(224,120,42,.9)') : RN ? (A.blue ? 'rgba(78,108,140,.95)' : A.gray || A.cls ? 'rgba(104,106,112,.95)' : A.violet ? 'rgba(104,80,150,.95)' : 'rgba(60,84,76,.95)') : RL ? 'rgba(70,235,205,.95)' : 'rgba(84,8,16,.95)'; g.lineWidth = RN ? 2 : 1.6;
     for (let k = 0; k < (RN ? 0 : 2); k++) {   // Rune Stadium has no cross lines, a grey ring between the rune circles instead
       const an = Math.PI / 4 + k * Math.PI / 2; g.beginPath();
       for (let i = 0; i <= 60; i++) { const rho = (-0.9 + 1.8 * i / 60) * s, p = Pz(rho * Math.cos(an), rho * Math.sin(an)); i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }
@@ -1573,7 +1896,7 @@ window.BBN_UI = { splash: true, ency: false };
     if (!RN) { ringLine(0.9 * s); g.stroke(); ringLine(0.27 * s); g.stroke(); }   // Rune Stadium draws animated magic circles here instead
     g.shadowBlur = 0;
     if (RN) {   // grey ring between the inner and the outer rune circle, same style as the old cross lines
-      g.strokeStyle = A.gray ? 'rgba(104,106,112,.95)' : 'rgba(60,84,76,.95)'; g.lineWidth = 2; ringLine(0.505 * s); g.stroke();
+      g.strokeStyle = A.blue ? 'rgba(78,108,140,.95)' : A.gray || A.cls ? 'rgba(104,106,112,.95)' : A.violet ? 'rgba(104,80,150,.95)' : 'rgba(60,84,76,.95)'; g.lineWidth = 2; ringLine(0.505 * s); g.stroke();
     }
     ground(g, 0); circPath(g, 0.016 * s); g.fillStyle = '#050507'; g.fill();
     circPath(g, 0.03 * s); g.strokeStyle = 'rgba(255,255,255,.25)'; g.lineWidth = lwG(1); g.stroke();
@@ -1584,8 +1907,13 @@ window.BBN_UI = { splash: true, ency: false };
   }
 
   // ---- Rune Stadium: shimmering magic circles (bowl, rim) and the static dark grey circle around the arena ----
-  const tealH = x => 142 + 44 * (0.5 + 0.5 * Math.sin(x * Math.PI / 180));   // green to cyan only
-  const hsl = (h, sat, l, a) => 'hsla(' + (((Math.round(h) % 360) + 360) % 360) + ',' + (A.gray ? 0 : sat) + '%,' + l + '%,' + a + ')';
+  const tealH = x => { const f = 0.5 + 0.5 * Math.sin(x * Math.PI / 180); return A.blue ? 192 + 26 * f * f * (3 - 2 * f) : A.cls ? 196 + 12 * f * f * (3 - 2 * f) : A.violet ? 190 + 74 * f * f * (3 - 2 * f) : 142 + 44 * f; };   // Luminous: light blue circles (hue 196-208)   // green to cyan only
+  const hsl = (h, sat, l, a) => {
+    const hh = ((Math.round(h) % 360) + 360) % 360; let ss = A.gray ? 0 : sat, ll = l;
+    if (A.violet && !A.cls) { const k = clamp((hh - 190) / 74, 0, 1), sm = k * k * (3 - 2 * k), wh = 1 - sm; ss = ss * sm; ll = l + (95 - l) * wh * wh; }   // Luminous: the light-blue end of the shimmer is white now
+    if (A.cls) { ss = 0; ll = l + (100 - l) * 0.75; }   // Luminous: white circles
+    return 'hsla(' + hh + ',' + ss + '%,' + ll + '%,' + a + ')';
+  };
   // slowly turning conic gradient with a drifting hue (single colour where conic gradients are missing)
   function shimmerGrad(c, now, l, ph) {
     if (!c.createConicGradient) return hsl(tealH(now * 45 + ph), 100, l, 1);
@@ -1595,6 +1923,7 @@ window.BBN_UI = { splash: true, ency: false };
   }
   // three-pass glow stroke of the current path in ground coordinates; px = line width in screen px
   function glowG(c, style, core, px, a, solidCore) {
+    if (A.cls) a *= 0.7;   // Luminous: blue circles are a bit translucent
     c.save(); c.lineCap = 'round'; c.lineJoin = 'round'; c.globalCompositeOperation = 'lighter';
     c.globalAlpha = 0.07 * a; c.strokeStyle = style; c.lineWidth = lwG(px * 3.8); c.stroke();
     c.globalAlpha = 0.18 * a; c.lineWidth = lwG(px * 1.7); c.stroke();
@@ -1605,7 +1934,7 @@ window.BBN_UI = { splash: true, ency: false };
   function magicCircle(c, now, o) {
     const TAU = Math.PI * 2, zOf = r => o.z != null ? o.z : bowlZ(r), rm = (o.rho + o.rIn) / 2, a0 = now * o.spin;
     const ring = (r, px, ph) => { ground(c, zOf(r)); c.beginPath(); c.arc(0, 0, r, 0, TAU); glowG(c, shimmerGrad(c, now, 50, ph), shimmerGrad(c, now, 72, ph + 50), px * 1.35, 1); };
-    ring(o.rho, 1.5, 0); ring(o.rIn, 1.1, 90);
+    ring(o.rho, 1.5, 0); if (!o.noIn) ring(o.rIn, 1.1, 90); else ring(o.rho - 0.03 * (o.rho - o.rIn) / 0.4 - 0.012, 0.7, 120);
     ground(c, zOf(rm));
     for (let i = 0; i < o.n; i++) {
       const an = a0 + i / o.n * TAU, hue = tealH(i / o.n * 360 + now * 45), pu = 0.7 + 0.3 * Math.sin(now * 3 + i * 1.7);
@@ -1627,12 +1956,14 @@ window.BBN_UI = { splash: true, ency: false };
     c.save(); screen(c); c.beginPath();
     if (half === 'front') c.rect(0, cyR, view.W, view.H - cyR); else c.rect(0, 0, view.W, cyR);
     c.clip();
-    magicCircle(c, now, { rho: A.R0 - 0.035, rIn: A.R1 + 0.035, n: 44, sz: 0.085, spin: 0.12, z: view.rim + 0.012 * view.S });
+    if (A.loop) { const w = 0.36 * (A.RT - A.R1), rm = A.loopR, sz = 0.34 * w;   // Luminous: slim rune band between two neon rings, centred on the line the bey rides
+      magicCircle(c, now, { rho: rm + w / 2, rIn: rm - w / 2, n: Math.round(Math.PI * 2 * rm / (sz * 2.6)), sz, spin: 0.12, z: view.rim + 0.012 * view.S }); }
+    else magicCircle(c, now, { rho: A.R0 - 0.035, rIn: A.R1 + 0.035, n: 44, sz: 0.085, spin: 0.12, z: view.rim + 0.012 * view.S });
     c.restore();
   }
   // dark rune ring printed on the round base around the arena (static, no glow)
   function drawBaseRunes(g) {
-    const TAU = Math.PI * 2, w0 = A.slabR - A.R0, rI = A.R0 + 0.2 * w0, rO = A.slabR - 0.2 * w0, rm = (rI + rO) / 2, w = rO - rI, n = 48;
+    const TAU = Math.PI * 2, w0 = A.slabR - (A.RT || A.R0), rI = (A.RT || A.R0) + 0.2 * w0, rO = A.slabR - 0.2 * w0, rm = (rI + rO) / 2, w = rO - rI, n = 48;
     g.save(); ground(g, 0); g.lineCap = 'round'; g.lineJoin = 'round';
     g.beginPath(); g.arc(0, 0, rO + 0.1 * w, 0, TAU); g.arc(0, 0, rI - 0.1 * w, 0, TAU, true); g.fillStyle = 'rgba(0,0,0,.28)'; g.fill('evenodd');
     g.strokeStyle = 'rgba(2,4,4,.75)';
@@ -1650,9 +1981,10 @@ window.BBN_UI = { splash: true, ency: false };
   function buildStatic() { buildStaticBowl(); }
 
   // ---- State ---------------------------------------------------------------
-  const WIN = 4, BOT_ON = { v: false };
-  const mkBey = (b, r, th, m) => ({ mg: { t: 0, on: false, edge: 0, life: 0 }, dm: { t: 0, on: false, life: 0, cd: 0, ch: 0, hit: 0, ha: 0 }, b, r, th, m, vr: 0, spin: 0, sw: SPIN_RATE, spd: 1, bGoal: 3 + Math.random() * 2, bnCD: 0, bnF: 0, bo: 1, awOn: false, awT: 0, age: 0, awBot: null, st: 1, ox: 0, oy: 0, ovx: 0, ovy: 0, x: 0, y: 0, vx: 0, vy: 0, out: false, ot: 0, fx: 0, fy: 0, trail: [] });
+  let WIN = 4; const BOT_ON = { v: false };
+  const mkBey = (b, r, th, m) => ({ cz: { t: 0, on: false, ch: 0, edge: 0, link: 0, inZ: 0 }, mg: { t: 0, on: false, edge: 0, life: 0 }, dm: { t: 0, on: false, life: 0, cd: 0, ch: 0, hit: 0, ha: 0 }, b, r, th, m, vr: 0, spin: 0, sw: SPIN_RATE, spd: 1, bGoal: 3 + Math.random() * 2, bnCD: 0, bnF: 0, bo: 1, awOn: false, awT: 0, age: 0, awBot: null, st: 1, ox: 0, oy: 0, ovx: 0, ovy: 0, x: 0, y: 0, vx: 0, vy: 0, out: false, ot: 0, fx: 0, fy: 0, trail: [] });
   let sel = [0, 1], pl = [], phase = 'play', phaseT = 0, hitCD = 0, sc = [0, 0], matchDone = false;
+  const story = { cur: null, busy: false, saved: null, done: {} };   // story battles: current episode, saved settings, finished episodes
   const sparks = [], dust = [];
   const UI = window.BBN_UI || { splash: false, ency: false };
   function newRound() {
@@ -1682,7 +2014,7 @@ window.BBN_UI = { splash: true, ency: false };
     ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => btn.addEventListener(ev, () => { bt[k] = false; }));
   }
   hold('btnUp', 'u1'); hold('btnDn', 'd1'); hold('b2u', 'u2'); hold('b2d', 'd2');
-  $('tBot').addEventListener('click', e => { BOT_ON.v = !BOT_ON.v; e.currentTarget.setAttribute('aria-pressed', String(BOT_ON.v)); });
+  $('tBot').addEventListener('click', e => { if (story.cur) return; BOT_ON.v = !BOT_ON.v; e.currentTarget.setAttribute('aria-pressed', String(BOT_ON.v)); });
   $('tNew').addEventListener('click', () => { sc = [0, 0]; matchDone = false; newRound(); });
   const grad = b => 'linear-gradient(90deg,' + b.deep + ',' + b.color + ')';
   document.documentElement.style.setProperty('--c1', BUILDS[0].color);
@@ -1694,7 +2026,7 @@ window.BBN_UI = { splash: true, ency: false };
       const b = BUILDS[sel[i]];
       document.documentElement.style.setProperty('--c' + (i + 1), b.color);
       $('st' + (i + 1)).style.background = grad(b);
-      $('spec' + (i + 1)).textContent = b.blade.name + ' · ' + b.kind + ' · ' + (b.blade.round ? 'круглый корпус' : b.blade.teeth + ' лезв.') + ' · удар ×' + b.atk + (b.dome ? (b.wall ? ' · воздушная стена в центре' : ' · купол в центре') : '') + (b.mage ? ' · тёмная магия (2 с у борта) до первого удара' : '') + (b.edgeBoost ? ' · разгон при трении о борт' : '') + (b.bounce ? ' · отскок от борта' : '') + ' · ' + b.line;
+      $('spec' + (i + 1)).textContent = b.blade.name + ' · ' + b.kind + ' · ' + (b.blade.round ? 'круглый корпус' : b.blade.teeth + ' лезв.') + ' · удар ×' + b.atk + (b.dome ? (b.wall ? ' · воздушная стена в центре' : ' · купол в центре') : '') + (b.mage ? ' · тёмная магия (2 с у борта) до первого удара' : '') + (b.edgeBoost ? ' · разгон при трении о борт' : '') + (b.chrono ? ' · зона времени в центре, кража скорости у борта' : '') + (b.bounce ? ' · отскок от борта' : '') + ' · ' + b.line;
       pickBtns[i].forEach((bt2, j) => bt2.setAttribute('aria-pressed', String(j === sel[i])));
     });
     $('rBar').style.background = grad(BUILDS[sel[0]]); $('r2Bar').style.background = grad(BUILDS[sel[1]]); updateMini();
@@ -1730,7 +2062,7 @@ window.BBN_UI = { splash: true, ency: false };
     const cv = document.createElement('canvas'); cv.width = cv.height = 200;
     const nm = document.createElement('span'); nm.textContent = b.blade.name;
     btn.append(cv, nm); btn.setAttribute('aria-label', 'Бей ' + (i + 1) + ': ' + b.blade.name);
-    btn.addEventListener('click', () => { sel[i] = j; paint(); newRound(); });
+    btn.addEventListener('click', () => { if (story.cur) return; sel[i] = j; paint(); newRound(); });
     const sv = document.createElement('button'); sv.className = 'save'; sv.type = 'button'; sv.innerHTML = SAVE_ICON;
     sv.title = 'Сохранить ' + b.blade.name + ' как PNG'; sv.setAttribute('aria-label', sv.title);
     sv.addEventListener('click', () => savePng(b));
@@ -1738,7 +2070,7 @@ window.BBN_UI = { splash: true, ency: false };
   }));
   // Collapsible side panels
   const appEl = $('app');
-  if (window.innerWidth < 900) appEl.classList.add('lc', 'rc');
+  appEl.classList.add('lc', 'rc');   // панели беев при запуске закрыты (и на ПК, и на телефоне)
   [['tabL', 'lc'], ['tabR', 'rc']].forEach(([id, cl]) => {
     const sync = () => $(id).setAttribute('aria-expanded', String(!appEl.classList.contains(cl)));
     sync(); $(id).addEventListener('click', () => { appEl.classList.toggle(cl); sync(); });
@@ -1750,7 +2082,7 @@ window.BBN_UI = { splash: true, ency: false };
     A = ARENAS[i]; RMAX = A.rmax; RSPEED = A.rspeed; curArena = i;
     arenaBtns.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
     $('arenaSpec').textContent = A.note + ' · Ø ' + Math.round(A.R1 * 200) + ' мм';
-    document.querySelector('.rules').textContent = 'До 4 очков. Остановка +1, вылет с арены +1.' + (A.rail ? ' Рельс у дальнего борта ускоряет бей, проходящий под ним.' : '');
+    document.querySelector('.rules').textContent = 'До ' + WIN + ' очков. Остановка +1, вылет с арены +1.' + (A.rail ? ' Рельс у дальнего борта ускоряет бей, проходящий под ним.' : '');
     elMeter.setAttribute('aria-valuemax', String(Math.round(RMAX * 100)));
     lastMM = [-1, -1];
     if (view.W) resize();
@@ -1759,7 +2091,7 @@ window.BBN_UI = { splash: true, ency: false };
   let curArena = 0;
   ARENAS.forEach((a, i) => {
     const btn = document.createElement('button'); btn.className = 'tool'; btn.type = 'button'; btn.textContent = a.name;
-    btn.addEventListener('click', () => setArena(i, true));
+    btn.addEventListener('click', () => { if (story.cur) return; setArena(i, true); });
     $('arenaPick').appendChild(btn); arenaBtns.push(btn);
   });
   const setW = (el, v) => { if (el._w !== v) { el._w = v; el.style.width = v; } };
@@ -1768,11 +2100,11 @@ window.BBN_UI = { splash: true, ency: false };
     const a = pl[0], b = pl[1], mm = Math.round(a.r * 100), mm2 = Math.round(b.r * 100);
     if (mm !== lastMM[0]) { lastMM[0] = mm; elVal.textContent = mm + ' мм'; elMeter.setAttribute('aria-valuenow', String(mm)); }
     if (mm2 !== lastMM[1]) { lastMM[1] = mm2; $('r2Val').textContent = mm2 + ' мм'; }
-    setW(elBar, (a.r / RMAX * 100).toFixed(1) + '%');
+    setW(elBar, Math.min(100, a.r / RMAX * 100).toFixed(1) + '%');
     const s = a.r < 0.002 ? 'center' : a.r > RMAX - 0.002 ? 'edge' : 'orbit';
     if (s !== lastState) { lastState = s; elState.dataset.s = s; elState.textContent = s === 'center' ? 'В центре' : s === 'edge' ? 'У борта' : 'На орбите'; }
     setW($('st1'), (Math.max(0, a.st) * 100).toFixed(1) + '%'); setW($('st2'), (Math.max(0, b.st) * 100).toFixed(1) + '%');
-    setW($('r2Bar'), (b.r / RMAX * 100).toFixed(1) + '%'); const s2 = b.r < 0.002 ? 'center' : b.r > RMAX - 0.002 ? 'edge' : 'orbit', e2 = $('r2State'); if (e2.dataset.s !== s2) { e2.dataset.s = s2; e2.textContent = s2 === 'center' ? 'В центре' : s2 === 'edge' ? 'У борта' : 'На орбите'; }
+    setW($('r2Bar'), Math.min(100, b.r / RMAX * 100).toFixed(1) + '%'); const s2 = b.r < 0.002 ? 'center' : b.r > RMAX - 0.002 ? 'edge' : 'orbit', e2 = $('r2State'); if (e2.dataset.s !== s2) { e2.dataset.s = s2; e2.textContent = s2 === 'center' ? 'В центре' : s2 === 'edge' ? 'У борта' : 'На орбите'; }
     const sk = sc.join(':'); if (sk !== lastSc) { lastSc = sk; $('sc1').textContent = sc[0]; $('sc2').textContent = sc[1]; }
     const dn = (id, v) => $(id).classList.toggle('is-down', !!v);
     $('btnAw1').classList.toggle('ready', awReady(a)); $('btnAw2').classList.toggle('ready', awReady(b));
@@ -1784,7 +2116,7 @@ window.BBN_UI = { splash: true, ency: false };
   // ---- Frame ---------------------------------------------------------------
   function resize() {
     const rc = stage.getBoundingClientRect();
-    const W = Math.max(200, Math.round(rc.width)), H = Math.max(200, Math.round(rc.height));
+    const W = Math.max(60, Math.round(rc.width)), H = Math.max(60, Math.round(rc.height));
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     const PXMAX = 5.5e6, pxn = W * H * dpr * dpr; if (pxn > PXMAX) dpr *= Math.sqrt(PXMAX / pxn);
     view.W = W; view.H = H; view.dpr = dpr;
@@ -1797,7 +2129,7 @@ window.BBN_UI = { splash: true, ency: false };
     buildStatic();
   }
 
-  function drawTrail(c, now, trail, col0) {
+  function drawTrail(c, now, trail, col0, minRho) {   // minRho: only the part of the trail lying on the loop track
     const n = trail.length; if (n < 2) return;
     const nx = new Array(n), ny = new Array(n), f = new Array(n);
     for (let i = 0; i < n; i++) {
@@ -1810,6 +2142,7 @@ window.BBN_UI = { splash: true, ency: false };
     layers.forEach(([w, al, col]) => {
       for (let i = 0; i < n - 1; i++) {
         const fa = f[i], fb = f[i + 1]; if (fa <= 0 && fb <= 0) continue;
+        if (minRho && (Math.hypot(trail[i].x, trail[i].y) < minRho || Math.hypot(trail[i + 1].x, trail[i + 1].y) < minRho)) continue;
         const wa = w * fa / 2, wb = w * fb / 2;
         const q = [
           Pz(trail[i].x + nx[i] * wa, trail[i].y + ny[i] * wa),
@@ -1824,9 +2157,10 @@ window.BBN_UI = { splash: true, ency: false };
     c.restore();
   }
 
-  function floorFx(p, now) {
+  function floorFx(p, now, part) {   // part: 'trail' = trail only, 'body' = shadow and glow only, none = both
     const mm = view.mm, [px, py] = P(p.x, p.y, zAt(p.x, p.y)), col = p.b.color;
-    drawTrail(ctx, now, p.trail, col);
+    if (part !== 'body') drawTrail(ctx, now, p.trail, col);
+    if (part === 'trail') return;
     ctx.save(); ctx.translate(px + 10 * mm / 3, py + 5 * mm / 3); ctx.scale(1, K);
     let rr = 24 * mm, g = ctx.createRadialGradient(0, 0, rr * 0.2, 0, 0, rr);
     g.addColorStop(0, 'rgba(0,0,0,.5)'); g.addColorStop(1, 'rgba(0,0,0,0)');
@@ -1940,7 +2274,7 @@ window.BBN_UI = { splash: true, ency: false };
 
   function drawBey(p) {
     const { x, y } = p, rho = Math.hypot(x, y), phi = Math.atan2(y, x);
-    const z = p.out ? Math.max(-view.slab, view.rim + view.S * (0.55 * p.ot - 0.6 * p.ot * p.ot)) : zAt(x, y);
+    const z = p.out ? Math.max(-view.slab, view.rim + view.S * (0.55 * p.ot - 0.6 * p.ot * p.ot)) : zAt(x, y) + (p.trkE > 0 && p.trkE < 1 ? view.S * A.H * 0.9 * Math.sin(Math.PI * p.trkE) : 0);
     const [px, py] = P(x, y, z);
     const dxs = view.a * (-Math.cos(phi) + Math.sin(phi)), dys = view.b * (-Math.cos(phi) - Math.sin(phi));
     const L = 0.012 + 0.075 * Math.min(1, rho / RMAX);
@@ -1955,25 +2289,37 @@ window.BBN_UI = { splash: true, ency: false };
     screen(ctx); ctx.clearRect(0, 0, W, H);
     ctx.drawImage(back, 0, 0, W, H);
     if (A.rune) { drawRuneBowl(ctx, now); drawRuneRim(ctx, now, 'back'); }
+    const onTrk = p => A.loop && p.trkE > 0.01, drawOne = p => { if (p.b.bounce || p.b.edgeBoost || p.b.chrono) drawBounceAura(p, now); drawBey(p); drawDome(p, now); if (p.b.bounce || p.b.edgeBoost || p.b.chrono) drawBounceFx(p); };
     ctx.save(); ground(ctx, view.rim); ctx.beginPath(); ctx.arc(0, 0, A.R1, 0, Math.PI * 2); screen(ctx); ctx.clip();
-    pl.forEach(p => { if (!p.out) floorFx(p, now); });
+    pl.forEach(p => { if (!p.out) floorFx(p, now, onTrk(p) ? 'trail' : undefined); });
     ctx.restore();
-    pl.forEach(p => { if (!p.out) drawMagicCircle(p, now); });
-    pl.filter(p => !p.out).sort((a, b) => (a.x + a.y) - (b.x + b.y)).forEach(p => { if (p.b.bounce || p.b.edgeBoost) drawBounceAura(p, now); drawBey(p); drawDome(p, now); if (p.b.bounce || p.b.edgeBoost) drawBounceFx(p); });
-    ctx.save(); ctx.globalCompositeOperation = 'lighter';
-    sparks.forEach(s => {
-      const k = 1 - s.l / s.m;
-      ctx.fillStyle = s.hot ? 'rgba(255,255,255,' + k + ')' : rgba(s.c, k);
-      const sz = (1.4 + 1.6 * k) * mm / 3; ctx.fillRect(s.x - sz / 2, s.y - sz / 2, sz, sz);
-    });
-    ctx.restore();
-    dust.forEach(d => {
-      const k = d.l / d.m, a = 1 - k;
-      ctx.fillStyle = rgba(d.c, 0.9 * a); ctx.beginPath(); ctx.arc(d.x, d.y, d.r * (1 + 0.5 * k), 0, 6.2832); ctx.fill();
-      if (d.c === '#8b3dff' || d.c === '#c79bff') { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rgba(d.c, 0.35 * a); ctx.beginPath(); ctx.arc(d.x, d.y, d.r * 2.2, 0, 6.2832); ctx.fill(); ctx.restore(); }
-    });
+    pl.forEach(p => { if (!p.out && !onTrk(p)) drawMagicCircle(p, now); });
+    pl.forEach((p, i) => { if (!p.out && !onTrk(p)) drawChronoZone(p, pl[1 - i], now); });
+    pl.filter(p => !p.out && !onTrk(p)).sort((a, b) => (a.x + a.y) - (b.x + b.y)).forEach(drawOne);
+    pl.forEach((p, i) => { if (!p.out && !onTrk(p)) drawChronoLink(p, pl[1 - i], now); });
+    const drawFx = () => {   // sparks and dust
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      sparks.forEach(s => {
+        const k = 1 - s.l / s.m;
+        ctx.fillStyle = s.hot ? 'rgba(255,255,255,' + k + ')' : rgba(s.c, k);
+        const sz = (1.4 + 1.6 * k) * mm / 3; ctx.fillRect(s.x - sz / 2, s.y - sz / 2, sz, sz);
+      });
+      ctx.restore();
+      dust.forEach(d => {
+        const k = d.l / d.m, a = 1 - k;
+        ctx.fillStyle = rgba(d.c, 0.9 * a); ctx.beginPath(); ctx.arc(d.x, d.y, d.r * (1 + 0.5 * k), 0, 6.2832); ctx.fill();
+        if (d.c === '#8b3dff' || d.c === '#c79bff') { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rgba(d.c, 0.35 * a); ctx.beginPath(); ctx.arc(d.x, d.y, d.r * 2.2, 0, 6.2832); ctx.fill(); ctx.restore(); }
+      });
+    };
+    if (!A.loop) drawFx();
     ctx.drawImage(front, 0, 0, W, H);
     if (A.rune) drawRuneRim(ctx, now, 'front');
+    if (A.loop) {   // Luminous: trail, ability circle, shadow and sparks on the loop track are drawn above the track texture
+      pl.forEach(p => { if (!p.out) drawTrail(ctx, now, p.trail, p.b.color, A.R1 * 0.995); });
+      pl.forEach(p => { if (!p.out && onTrk(p)) { floorFx(p, now, 'body'); drawMagicCircle(p, now); } });
+      drawFx();
+    }
+    pl.filter(p => !p.out && onTrk(p)).sort((a, b) => (a.x + a.y) - (b.x + b.y)).forEach(drawOne);   // Luminous: beys on the loop track stay above the track
     pl.filter(p => p.out && p.ot < 1.8).forEach(drawBey);
     pl.forEach((p, i) => { // анимация активации, аватар и подсказка над бейем
       if (p.out) return;
@@ -2001,7 +2347,7 @@ window.BBN_UI = { splash: true, ency: false };
   }
   // red-blue aura on the floor that grows with the speed, with rotating sparks
   function drawBounceAura(p, now) {
-    const B = p.b, u = clamp((p.spd - 1) / Math.max(0.5, p.bGoal - 1), 0, 1);
+    const B = p.b.frame ? p.b : (p.b._fa || (p.b._fa = Object.assign({}, p.b, { frame: p.b.auraCol || p.b.color }))), u = clamp((p.spd - 1) / Math.max(0.5, p.bGoal - 1), 0, 1);
     if (u < 0.02 && p.bnF < 0.02) return;
     const [ax, ay] = P(p.x, p.y, zAt(p.x, p.y)), R = view.mm * (30 + 10 * u);
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.translate(ax, ay); ctx.scale(1, K);
@@ -2030,19 +2376,30 @@ window.BBN_UI = { splash: true, ency: false };
       ctx.fillStyle = B.spdFill || '#ffd0d4'; ctx.fillText(tx, ax, ay - zt - view.mm * 5); ctx.restore();
     }
   }
+  // Luminous Stadium: a bey at the wall with speed x1.5+ hops onto the outer loop track, circles there and then drops back
+  function loopStep(p, dn, dt) {
+    p.trkE = p.trkE || 0; p.trkCD = Math.max(0, (p.trkCD || 0) - dt);
+    if (!p.trk && p.trkCD <= 0 && phase === 'play' && p.st > 0 && p.trkE < 0.02 && p.r >= RMAX - 1e-3 && p.spd >= 1.5) { p.trk = 1; p.trkT = 0; sfx.bounce(0.8); emit(p.x, p.y, 16, p.b.color); emit(p.x, p.y, 10, '#8fdcff'); }
+    if (p.trk) { p.trkT += dt; if (p.st <= 0 || (dn && p.trkT > 0.6)) { p.trk = 0; p.trkCD = 1.2; sfx.bounce(0.4); emit(p.x, p.y, 10, '#8fdcff'); } }
+    p.trkE += ((p.trk ? 1 : 0) - p.trkE) * Math.min(1, dt * 5.5);
+    if (!p.trk && p.trkE < 0.01) p.trkE = 0;
+  }
   function step(p, up, dn, dt, live) {
     p.sw += ((p.st > 0 ? SPIN_RATE * (0.35 + 0.65 * p.st) * p.spd * p.bo : 0) - p.sw) * Math.min(1, dt * 4); p.spin += p.sw * dt;
     if (p.out) { p.ot += dt; p.x += p.fx * dt; p.y += p.fy * dt; return; }
     if (live) {
       p.vr += (((up ? 1 : 0) - (dn ? 1 : 0)) * RSPEED * p.bo - p.vr) * Math.min(1, dt * 9);
+      if (A.loop) loopStep(p, dn, dt);
       p.r = clamp(p.r + p.vr * dt, 0, RMAX);
       if (p.b.bounce) { p.bnCD = Math.max(0, p.bnCD - dt); p.bnF = Math.max(0, p.bnF - dt * 2.5); if (p.r >= RMAX - 1e-4 && p.vr > 0.05 && p.bnCD <= 0) edgeBounce(p); }
       if (p.b.edgeBoost && p.st > 0 && p.r >= RMAX - 0.002) p.spd = Math.min(p.bGoal, p.spd + dt * 0.7); // D-MageSpell: grinding along the arena wall speeds it up
       if ((p.r <= 0 && p.vr < 0) || (p.r >= RMAX && p.vr > 0)) p.vr = 0;
+      if (A.loop && p.trk && p.st > 0 && p.trkE > 0.5) p.spd = Math.min(4, p.spd + dt * 0.25);   // Luminous: the loop track gently speeds the bey up
+      if (A.loop && p.trkE > 0) { p.r = RMAX + (A.loopR - RMAX) * p.trkE * p.trkE * (3 - 2 * p.trkE); p.vr = 0; }
       const R = A.rail; let inZ = 0;
       if (R && p.r > RMAX * R.f0) inZ = Math.abs(Math.atan2(Math.sin(p.th - R.phi), Math.cos(p.th - R.phi))) < R.half ? 1 : 0;
       p.bf = (p.bf || 0) + (inZ - (p.bf || 0)) * Math.min(1, dt * 7);
-      const w = p.m * p.spd * p.bo * (p.r < 0.002 ? 0 : Math.min(WMAX, VLIN / Math.max(p.r, 0.18))) * (1 + (R ? R.boost : 0) * p.bf);
+      const w = p.m * p.spd * p.bo * (p.r < 0.002 ? 0 : Math.min(WMAX, VLIN / Math.max(p.r, 0.18))) * (1 + (R ? R.boost : 0) * p.bf) * (1 + 0.25 * (p.trkE || 0));
       p.th += w * dt;
       p.ovx += (-14 * p.ox - 5 * p.ovx) * dt; p.ovy += (-14 * p.oy - 5 * p.ovy) * dt;
       p.ox += p.ovx * dt; p.oy += p.ovy * dt;
@@ -2054,7 +2411,7 @@ window.BBN_UI = { splash: true, ency: false };
 
   function collide() {
     const [a, b] = pl;
-    if (a.out || b.out || hitCD > 0 || (a.dm.t > 0.03 && !b.mg.on) || (b.dm.t > 0.03 && !a.mg.on)) return;
+    if (a.out || b.out || hitCD > 0 || Math.abs((a.trkE || 0) - (b.trkE || 0)) > 0.35 || (a.dm.t > 0.03 && !b.mg.on) || (b.dm.t > 0.03 && !a.mg.on)) return;
     const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy), R = 0.46;
     if (d >= R) return;
     const nx = d > 1e-4 ? dx / d : 1, ny = d > 1e-4 ? dy / d : 0;
@@ -2229,6 +2586,83 @@ window.BBN_UI = { splash: true, ency: false };
     if (M.t > 0.3 && !p.out) { let n = dt * 70; // dark particles while the spell is up
      while (n > 0) { if (Math.random() < n) dustBurst(p, 1); n -= 1; } }
   }
+  // ---- SunChronos ability: time zone / time siphon --------------------------
+  // In the exact centre a small golden zone opens under the bey: a rival inside it loses speed, SunChronos gains it.
+  // Spinning along the arena wall, SunChronos drains the rival's speed from afar and speeds up itself.
+  const CZ_R = 0.85, CZ_CHARGE = 0.15, CZ_EDGE_T = 0.5, CZ_CAP = 3.8;
+  function updateChrono(p, o, dt) {
+    const Z = p.cz, can = !!p.b.chrono && !p.out && p.st > 0 && phase === 'play';
+    if (can && p.r < 0.006) {
+      Z.ch = Math.min(CZ_CHARGE, Z.ch + dt);
+      if (!Z.on && Z.ch >= CZ_CHARGE) { Z.on = true; sfx.chrono(); emit(p.x, p.y, 14, '#ffd23a'); emit(p.x, p.y, 8, '#ffffff'); }
+    } else { Z.ch = Math.max(0, Z.ch - dt * 2); if (Z.on) { Z.on = false; sfx.domeOff(); } }
+    Z.t += ((Z.on ? 1 : 0) - Z.t) * Math.min(1, dt * 6); if (!Z.on && Z.t < 0.01) Z.t = 0;
+    let inZ = 0;
+    if (Z.on && Z.t > 0.6 && !o.out && !(o.dm && o.dm.on) && Math.hypot(o.x - p.x, o.y - p.y) < CZ_R) {   // rival inside the zone: slowed, SunChronos speeds up
+      inZ = 1; o.spd = Math.max(0.35, o.spd - dt * 1.1); p.spd = Math.min(CZ_CAP, p.spd + dt * 0.9);
+    }
+    Z.inZ += (inZ - Z.inZ) * Math.min(1, dt * 8);
+    const atE = p.r >= RMAX - 0.002;
+    Z.edge = can && atE ? Math.min(CZ_EDGE_T, Z.edge + dt) : Math.max(0, Z.edge - dt * 2);
+    const sip = can && atE && Z.edge >= CZ_EDGE_T && !o.out && !(o.dm && o.dm.on);
+    Z.link += ((sip ? 1 : 0) - Z.link) * Math.min(1, dt * 6); if (!sip && Z.link < 0.01) Z.link = 0;
+    if (sip) { o.spd = Math.max(0.4, o.spd - dt * 0.5); p.spd = Math.min(CZ_CAP, p.spd + dt * 0.6); }
+    if (Z.link > 0.5 && Math.random() < dt * 30) emit(o.x, o.y, 1, '#ffd23a');
+  }
+  function drawChronoZone(p, o, now) {
+    const Z = p.cz; if (!p.b.chrono) return;
+    const edgeA = Math.min(1, Z.edge / CZ_EDGE_T) * 0.35 * (1 - Z.link) + 0.6 * Z.link, ch = Z.ch / CZ_CHARGE;
+    const [gx, gy] = P(p.x, p.y, zAt(p.x, p.y)), S = view.S, pu = 0.8 + 0.2 * Math.sin(now * 5), w = Math.max(0.8, S * CZ_R * 0.012);
+    const ring = (r, a, lw, col) => { ctx.beginPath(); ctx.arc(0, 0, S * r, 0, 6.2832); glowStroke(ctx, col || '#ffc21f', lw, a); };
+    ctx.save(); ctx.translate(gx, gy); ctx.scale(1, K);
+    if (Z.t > 0.01) {   // the centre zone
+      const e = 1 - Math.pow(1 - Z.t, 3), R = CZ_R * (0.35 + 0.65 * e), a = Z.t * pu;
+      const gr = ctx.createRadialGradient(0, 0, 0, 0, 0, S * R);
+      gr.addColorStop(0, 'rgba(255,214,90,' + 0.32 * Z.t + ')'); gr.addColorStop(0.7, 'rgba(255,150,30,' + 0.2 * Z.t + ')'); gr.addColorStop(1, 'rgba(200,80,0,' + 0.06 * Z.t + ')');
+      ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(0, 0, S * R, 0, 6.2832); ctx.fill();
+      ring(R, a, w * 4.2); ring(R * 0.78, a * 0.8, w * 2.4); ring(R * 0.34, a * 0.8, w * 2.4);
+      for (let i = 0; i < 24; i++) {   // clock ticks
+        const an = i / 24 * 6.2832, l = i % 6 === 0 ? 0.1 : 0.05;
+        ctx.beginPath(); ctx.moveTo(Math.cos(an) * S * R, Math.sin(an) * S * R); ctx.lineTo(Math.cos(an) * S * R * (1 - l), Math.sin(an) * S * R * (1 - l)); glowStroke(ctx, '#ffd23a', w * 2.6, a * (i % 6 === 0 ? 1 : 0.7));
+      }
+      for (let i = 0; i < 12; i++) { const an = i / 12 * 6.2832 + now * 0.5; runePath(ctx, i, Math.cos(an) * S * R * 0.89, Math.sin(an) * S * R * 0.89, an + Math.PI / 2, S * R * 0.05); glowStroke(ctx, '#ffe14a', w * 3, a); }
+      [[now * 1.6, 0.62], [-now * 0.45, 0.46]].forEach(([an, l], k) => {   // clock hands
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(an) * S * R * l, Math.sin(an) * S * R * l); glowStroke(ctx, '#ffc21f', w * (k ? 3.2 : 2.2), a);
+      });
+      if (Z.inZ > 0.05) ring(R * (0.9 - 0.5 * ((now * 1.4) % 1)), Z.inZ * 0.9, w * 3, '#ffe9a0');
+    } else if (ch > 0) {   // charging: a ring closes in on the bey
+      ring(CZ_R * (0.9 - 0.5 * ch) , 0.15 + 0.6 * ch, w * 2.4);
+    }
+    if (edgeA > 0.02) {   // wall siphon: golden ring and runes around the bey
+      const R = 0.27 + 0.025 * Math.sin(now * 6);
+      ring(R, edgeA * pu, w * 3, '#ffd23a');
+      for (let i = 0; i < 8; i++) { const an = i / 8 * 6.2832 - now * 1.2; runePath(ctx, i + 2, Math.cos(an) * S * R, Math.sin(an) * S * R, an + Math.PI / 2, S * R * 0.11); glowStroke(ctx, '#ffe14a', w * 3, edgeA * pu); }
+    }
+    ctx.restore();
+    if (Z.inZ > 0.05 || Z.link > 0.05) {   // rings shrinking around the drained rival
+      const a = Math.max(Z.inZ, Z.link), [ox, oy] = P(o.x, o.y, zAt(o.x, o.y));
+      ctx.save(); ctx.translate(ox, oy); ctx.scale(1, K);
+      for (let k = 0; k < 2; k++) { const t = ((now * 1.3 + k * 0.5) % 1); ctx.beginPath(); ctx.arc(0, 0, S * (0.36 - 0.26 * t), 0, 6.2832); glowStroke(ctx, '#ffd23a', w * 2.6, a * (1 - t)); }
+      ctx.restore();
+    }
+  }
+  // golden stream of speed flowing from the drained rival to SunChronos
+  function drawChronoLink(p, o, now) {
+    const Z = p.cz; if (!p.b.chrono || Z.link < 0.03) return;
+    const lift = view.mm * 10, [ax, ay] = P(o.x, o.y, zAt(o.x, o.y) + lift), [bx, by] = P(p.x, p.y, zAt(p.x, p.y) + lift);
+    const mx = (ax + bx) / 2, my = (ay + by) / 2 - Math.hypot(bx - ax, by - ay) * 0.22, A = Z.link;
+    const at = t => { const u = 1 - t; return [u * u * ax + 2 * u * t * mx + t * t * bx, u * u * ay + 2 * u * t * my + t * t * by]; };
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+    [[view.mm * 2.6, 0.12], [view.mm * 1.4, 0.3], [view.mm * 0.5, 0.8]].forEach(([lw, al], k) => {
+      ctx.beginPath(); ctx.moveTo(ax, ay); ctx.quadraticCurveTo(mx, my, bx, by); ctx.lineWidth = lw; ctx.strokeStyle = k === 2 ? 'rgba(255,240,170,' + al * A + ')' : 'rgba(255,170,30,' + al * A + ')'; ctx.stroke();
+    });
+    for (let i = 0; i < 9; i++) {   // beads of speed
+      const t = (now * 0.9 + i / 9) % 1, [x, y] = at(t), r = view.mm * (0.7 + 1.1 * Math.sin(t * Math.PI));
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r * 2.4); g.addColorStop(0, 'rgba(255,245,190,' + 0.95 * A + ')'); g.addColorStop(1, 'rgba(255,160,20,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 2.4, 0, 6.2832); ctx.fill();
+    }
+    ctx.restore();
+  }
   function dustBurst(p, n) {
     const m = view.mm / 3, [px, py] = P(p.x, p.y, zAt(p.x, p.y)), cols = p.b.dustCols || p.b.dark ? p.b.dustCols || ['#07020d', '#07020d', '#1a0833', '#4b1a96', '#8b3dff', '#c79bff'] : [p.b.deep, p.b.deep, mix(p.b.deep, p.b.color, 0.5), p.b.color, p.b.color, mix(p.b.color, '#ffffff', 0.6)];   // dark-magic purple only for MageDark, other beys use their own colours
     for (let i = 0; i < n; i++) dust.push({ x: px + (Math.random() - 0.5) * 40 * m, y: py - (4 + Math.random() * 22) * m, vx: (Math.random() - 0.5) * 50 * m, vy: -(25 + Math.random() * 90) * m, l: 0, m: 0.5 + Math.random() * 0.7, c: cols[(Math.random() * cols.length) | 0], r: (1.5 + Math.random() * 2.5) * m });
@@ -2254,12 +2688,50 @@ window.BBN_UI = { splash: true, ency: false };
     ctx.restore();
   }
 
+  // Bot brain (plays pl[1]). The only control is the orbit radius (up/down), so every style is a choice of target radius:
+  //  attackers ram the rival from the inside (so the hit pushes it towards the wall), defenders hold the centre / a middle orbit,
+  //  LoliCat sits in the exact centre for the dome, mages grind the wall until the spell opens and then dive on the rival,
+  //  rebound beys keep pressing the wall. Defensive styles lose patience after ~9 s so a round never stalls.
   function botCtl() {
-    const a = pl[0], b = pl[1], TAU = Math.PI * 2;
-    let da = (a.th - b.th) % TAU; if (da > Math.PI) da -= TAU; if (da < -Math.PI) da += TAU;
-    
-    const dr = a.r - b.r;
-    return { up: dr > 0.05, dn: dr < -0.05 };
+    const me = pl[1], op = pl[0];
+    if (!me || !op || me.out) return { up: false, dn: false };
+    const S = me.bs || (me.bs = { n: 0, nt: 0 }), B = me.b, id = B.id.replace(/_rc2?$/, '');
+    const now = performance.now() / 1000;
+    if (now > S.nt) { S.nt = now + 0.45 + Math.random() * 0.4; S.n = (Math.random() - 0.5) * 0.16; }   // small human-like inaccuracy
+    const R = RMAX, rm = me.r, ro = op.r, d = Math.hypot(op.x - me.x, op.y - me.y), db = 0.05 + Math.abs(S.n) * 0.25;
+    const go = t => { t = clamp(t, 0, R); return { up: t >= R - 0.02 ? true : rm < t - db, dn: t <= 0.02 ? true : rm > t + db }; };
+    const attack = () => {   // approach from the inside, then lunge outwards through the rival's orbit
+      if (rm > ro + 0.1) return go(ro - 0.4 + S.n);
+      return d < 1.0 ? go(ro + 0.7) : go(Math.max(0.15, ro - 0.3) + S.n);
+    };
+    const impatient = me.age > 9;
+    if (A.loop && me.trk && me.trkT > 3.5) return { up: false, dn: true };   // leave the loop track after a few laps
+    if (B.bounce) return { up: true, dn: false };   // rebound blade: keep hitting the wall, each bounce adds speed
+    if (B.chrono) {   // SunChronos: hold the centre while the rival is near it, otherwise siphon speed at the wall; strike once fast
+      if (me.spd > 3 || (impatient && me.spd > 2)) return attack();
+      return ro < 0.55 * R ? go(0) : go(R);
+    }
+    if (B.dome && B.mage) {   // WizardGem / G-WizardVibe: dome in the centre, then the wall for the spell, then strike
+      if (me.mg.on) return attack();
+      if (me.dm.on) return go(0);
+      if (me.spd > 1.8 || me.dm.cd > 0) return go(R);
+      return go(0);
+    }
+    if (B.dome) {   // LoliCat: the dome needs the exact centre; once the dome has charged the bey up, use the speed
+      if (!me.dm.on && me.spd > 2.2) return attack();
+      return go(0);
+    }
+    if (B.edgeBoost) return me.mg.on ? attack() : go(R);   // D-MageSpell: grinding the wall speeds it up
+    if (B.mage) return me.mg.on ? attack() : go(R);   // MageDark: open the spell at the wall, then dive on the rival
+    if (id === 'cat') return attack();   // attack type: always go for the first hit
+    if (id === 'kip') return impatient ? attack() : go(0.2);   // defence: sit in the centre and wait for mistakes
+    if (id === 'aqua') {   // endurance: middle orbit, step away from head-on contacts
+      if (impatient) return attack();
+      return d < 0.9 ? go(clamp(rm + (rm >= ro ? 0.5 : -0.5), 0.3 * R, 0.7 * R)) : go(0.5 * R);
+    }
+    if (id === 'sun') return (me.st >= op.st - 0.1 || impatient) ? attack() : go(0.45);   // balance: attack while ahead, rest nearer the centre when behind
+    if (id === 'mage' || id === 'wizardvibe') return (me.st >= op.st - 0.2 || impatient) ? attack() : go(0.5);
+    return attack();
   }
 
   function endRound() {
@@ -2270,6 +2742,7 @@ window.BBN_UI = { splash: true, ency: false };
     if (!pl[1 - w].out) sfx.stop(); later(sfx.win, 350);
     sc[w]++; if (sc[w] >= WIN) matchDone = true;
     banner('Бей ' + (w + 1) + ' (' + pl[w].b.blade.name + ') · ' + how + ' +1' + (matchDone ? ' · победа в матче!' : ''));
+    if (matchDone && story.cur && !story.busy) { story.busy = true; const won = w === 0; setTimeout(() => storyEnd(won), 1800); }
   }
 
   // ---- Sound: synthesised with Web Audio (no files), starts on the first click or key ----
@@ -2319,6 +2792,7 @@ window.BBN_UI = { splash: true, ency: false };
     draw() { if (!AC) return; tone(330, 330, 0.25, 0.15, 'triangle'); },
     dome() { if (!AC) return; tone(420, 1300, 0.5, 0.14, 'sine'); noise(0.5, 0.16, 5200); later(() => tone(1700, 2100, 0.3, 0.07, 'triangle'), 130); },
     domeHit() { if (!AC) return; tone(1500, 950, 0.25, 0.14, 'triangle'); tone(2250, 1600, 0.2, 0.07, 'sine'); noise(0.08, 0.18, 6500); },
+    chrono() { if (!AC) return; tone(180, 720, 0.45, 0.12, 'sine'); [0, 90, 180, 270].forEach(t => later(() => tone(1500, 1500, 0.05, 0.07, 'square'), t)); noise(0.3, 0.1, 3000); },
     domeOff() { if (!AC) return; tone(900, 300, 0.3, 0.09, 'sine'); },
     domeBreak() { if (!AC) return; noise(0.35, 0.3, 4500); tone(1800, 300, 0.4, 0.15, 'triangle'); },
     awake() { if (!AC) return; tone(95, 38, 0.65, 0.5, 'sine'); tone(180, 1500, 0.5, 0.15, 'sawtooth'); noise(0.8, 0.28, 3200); later(() => { [523, 659, 784, 1047].forEach((f, i) => later(() => tone(f, f * 1.01, 0.55, 0.1, 'triangle'), i * 55)); tone(1800, 2800, 0.45, 0.06, 'sine'); }, 140); },
@@ -2420,6 +2894,13 @@ window.BBN_UI = { splash: true, ency: false };
       ability: ['Шестигранный купол', 'Встаньте точно в центр арены и подержите бея там около 0,15 с — вокруг поднимется прозрачный шестигранный купол. Соперник не может пройти внутрь: его выталкивает наружу. С каждым касанием купола ваш бей раскручивается быстрее (×1,35), а соперник замедляется (×0,8). Купол держится, пока вы стоите в центре, и ломается, когда ваша скорость доходит до предела (в 3–5 раз выше обычной). Удар тёмной магии пробивает купол сразу.'],
       tip: 'Займите центр и копите скорость на ударах соперника. Если уйдёте из центра, купол погаснет.',
     },
+    sunchronos: {
+      tag: 'Хозяин времени',
+      lore: 'Пять оранжево-золотых лезвий SunChronos несут на себе золотые руны времени. Металлические лезвия — как у SunDrive, но с лёгким тёмно-жёлтым оттенком. Бьёт как SunDrive (×1,15), зато умеет красть чужую скорость.',
+      emblem: 'Девушка SunDrive с узором в волосах в золотисто-оранжевых тонах.',
+      ability: ['Зона времени и кража скорости', 'В центре арены (около 0,15 с) под беем открывается небольшая золотая зона. Соперник, влетевший в неё, теряет скорость, а SunChronos разгоняется (до ×3,8). Если SunChronos скользит вдоль борта (около 0,5 с), он высасывает скорость у соперника на любом расстоянии и сам ускоряется. Купол соперника зона и кража не берут.'],
+      tip: 'Займите центр и дождитесь, пока соперник сунется внутрь, или идите к борту и копите скорость. Когда набрали ход — бейте.',
+    },
     magedark: {
       tag: 'Тёмная магия',
       lore: 'Крупный (Ø 52 мм) шестилопастной клинок в чёрно-фиолетовой гамме. MageDark не любит открытого боя: ему нужно время у борта, чтобы заклинание проснулось, зато первый же удар получается разрушительным.',
@@ -2458,11 +2939,13 @@ window.BBN_UI = { splash: true, ency: false };
   };
 
   const ey = {
+    mode: 'model', arIdx: 0, dk: [], cam: 'angle', liveAr: -1,
     open: false, idx: 0, opener: null,
     lod: 1, aw: false, awStart: 0, yaw: 0.6, vyaw: 0, pitch: 0.62, zoom: 1, auto: true, ex: 0, exT: 0, only: '', drag: null, dirty: true, raf: 0, last: 0, pts: new Map(), pinch: 0,
   };
   const eyEl = $('ency'), eyView = $('eyView'), eyCv = $('eyCv'), eyList = $('eyList'), eyInfo = $('eyInfo');
-  const eyTiles = [], eyC = eyCv.getContext('2d');
+  const eyTiles = [], eyArTiles = [], eyC = eyCv.getContext('2d');
+  const ARENA_COL = { bowl: '#7aa0c8', x: '#ff9a2a', burst: '#ff4d57', wizard: '#46d6a8', rune: '#9aa0b0', luminous: '#ffffff', grand: '#4aa8ff' };
   const PITCH_MIN = 0.14, PITCH_MAX = Math.PI / 2;
 
   const bcode = i => { // BL — Basic Line, SL — Special Line; номер считается внутри линии
@@ -2483,7 +2966,17 @@ window.BBN_UI = { splash: true, ency: false };
       btn.addEventListener('click', () => { sfx.uiSelect(); eySelect(j); });
       eyList.appendChild(btn); eyTiles.push({ btn, cv, b });
     });
-    $('eyCount').textContent = BUILDS.length + ' беев';
+    const ah = document.createElement('div'); ah.className = 'linehd'; ah.textContent = 'Арены'; ah.id = 'eyArHead'; eyList.appendChild(ah);
+    ARENAS.forEach((a, j) => {
+      const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'ey-pick'; btn.style.setProperty('--tc', ARENA_COL[a.id] || '#aab4c8');
+      const ic = document.createElement('div'); ic.className = 'ar-ico'; ic.innerHTML = ARENA_ICONS[a.id] || '';
+      const cd = document.createElement('small'); cd.className = 'ey-code'; cd.textContent = arCode(j); cd.title = 'NS — Nova Stadium, ES — Evolution Stadium';
+      const nm = document.createElement('span'); nm.textContent = a.name.replace(' Stadium', '');
+      btn.append(ic, cd, nm); btn.setAttribute('aria-label', 'Открыть статью: арена ' + a.name);
+      btn.addEventListener('click', () => { sfx.uiSelect(); eySelectArena(j); });
+      eyList.appendChild(btn); eyArTiles.push(btn);
+    });
+    $('eyCount').textContent = BUILDS.length + ' беев · ' + ARENAS.length + ' арен';
   }
   function eyDrawTiles() { eyTiles.forEach(t => drawTop(t.cv, t.b)); }
 
@@ -2512,6 +3005,7 @@ window.BBN_UI = { splash: true, ency: false };
       '</tbody></table>' +
       '<h4 class="ey-sec">' + (L.ability ? 'Способности' : 'Способность') + '</h4>' +
       (L.ability ? '<div class="ey-abil"><b>' + L.ability[0] + '</b>' + L.ability[1] + '</div>' : '') +
+      (demoKinds(b).length ? '<div class="ey-demo-row">' + demoKinds(b).map(d => '<button type="button" class="ey-live" data-k="' + d.k + '">▶ ' + d.label + ' — смотреть в действии</button>').join('') + '</div>' : '') +
       '<div class="ey-abil"><b>Пробуждение</b>В любой момент раунда нажмите A или D у Бея 1, ← или → у Бея 2 (или кнопку «Пробуждение» на панели). Бей вспыхивает: по полу расходятся волны, вверх бьёт столб света, а сам он начинает светиться своим цветом (ярче всего край клинка). Над ним на 2 секунды появляется аватар в круглой рамке, а до конца раунда бей раскручивается и движется в 1,5 раза быстрее. Срабатывает один раз за раунд. <button type="button" class="ey-btn ey-prev" id="eyAwPrev">Показать на модели</button></div>' +
       (L.lore ? '<h4 class="ey-sec">О бее</h4><p>' + L.lore + '</p>' : '') +
       (L.emblem ? '<p class="sm">Эмблема: ' + L.emblem + '</p>' : '') +
@@ -2520,14 +3014,19 @@ window.BBN_UI = { splash: true, ency: false };
   }
 
   function eySelect(i, keepView) {
+    if (ey.mode !== 'model') eyToModel();
     ey.idx = (i + BUILDS.length) % BUILDS.length;
     const b = BUILDS[ey.idx];
+    ey.dk = demoKinds(b);
     eyTiles.forEach((t, j) => t.btn.setAttribute('aria-pressed', String(j === ey.idx)));
+    eyArTiles.forEach(t => t.setAttribute('aria-pressed', 'false'));
+    $('eyModeGrp').hidden = !ey.dk.length; $('eyAb').hidden = !ey.dk.length;
     if (ey.aw) eyAwake(false);
     eyInfo.style.setProperty('--tc', b.color);
     eyInfo.innerHTML = eyInfoHtml(b, ey.idx);
     eyInfo.scrollTop = 0;
     const pv = document.getElementById('eyAwPrev'); if (pv) pv.addEventListener('click', () => { eyAwake(true); });
+    eyInfo.querySelectorAll('.ey-live').forEach(g => g.addEventListener('click', () => { sfx.uiOn(); eyLive(g.dataset.k); }));
     eyInfo.querySelectorAll('.ey-go').forEach(g => g.addEventListener('click', () => {
       const p = +g.dataset.p; sel[p] = ey.idx; paint(); newRound();
       sfx.uiOn(); g.classList.add('done'); g.textContent = 'Выбран ✓';
@@ -2617,7 +3116,7 @@ window.BBN_UI = { splash: true, ency: false };
     if (lod === 1 && ey.lod > 1) ey.dirty = true;   // остановились: дорисовать в полном качестве
     ey.lod = lod;
     if (ey.aw) ey.dirty = true;   // свечение анимируется постоянно
-    if (ey.dirty) { ey.dirty = false; eyRender(); }
+    if (ey.dirty) { ey.dirty = false; if (ey.mode === 'model') eyRender(); }
     ey.raf = requestAnimationFrame(eyFrame);
   }
 
@@ -2668,7 +3167,7 @@ window.BBN_UI = { splash: true, ency: false };
   }));
   const PRESETS = { top: Math.PI / 2, angle: 0.62, side: 0.2 };
   const eyAngles = [...document.querySelectorAll('.ey-view[data-angle]')];
-  eyAngles.forEach(btn => btn.addEventListener('click', () => { sfx.uiClick(); ey.pitch = PRESETS[btn.dataset.angle]; ey.dirty = true; }));
+  eyAngles.forEach(btn => btn.addEventListener('click', () => { sfx.uiClick(); if (ey.mode === 'arena') { arenaCam(btn.dataset.angle); return; } ey.pitch = PRESETS[btn.dataset.angle]; ey.dirty = true; }));
 
   function eyOpen() {
     if (ey.open) return;
@@ -2683,12 +3182,207 @@ window.BBN_UI = { splash: true, ency: false };
   }
   function eyClose() {
     if (!ey.open) return;
+    eyToModel();
     ey.open = false; UI.ency = false; sfx.uiClose(); eyEl.hidden = true; $('tEncy').setAttribute('aria-expanded', 'false');
     cancelAnimationFrame(ey.raf); ey.raf = 0; ey.pts.clear(); ey.drag = null;
     if (ey.opener && ey.opener.focus) ey.opener.focus({ preventScroll: true });
   }
   $('tEncy').addEventListener('click', eyOpen);
   $('eyClose').addEventListener('click', eyClose);
+
+  // ---- Энциклопедия: вкладки «Способности» и «Арены» ----
+  const AWAKE_TXT = "В любой момент раунда нажмите A или D у Бея 1, ← или → у Бея 2 (или кнопку «Пробуждение» на панели). Бей вспыхивает: по полу расходятся волны, вверх бьёт столб света, а сам он начинает светиться своим цветом (ярче всего край клинка). Над ним на 2 секунды появляется аватар в круглой рамке, а до конца раунда бей раскручивается и движется в 1,5 раза быстрее. Срабатывает один раз за раунд.";
+  const ARENA_INFO = {
+    bowl:   ['Серая чаша с шестигранной сеткой, тёмно-красный крест и тёмно-синие круги.', 'Классическая вогнутая чаша', 'Основание — круглое', 'Арена Episode 1 и Episode 4'],
+    x:      ['Тёмно-фиолетовый пол, голубые круги и оранжевый крест.', 'Вогнутая чаша как у Classic Stadium', 'Квадратное основание с оранжевой стрелкой', 'Дизайн арены X'],
+    burst:  ['Почти чёрный пол, красные круги и бирюзовый крест.', 'Чаша больше классической на 12%', 'Квадратное основание со скруглёнными углами', 'Арена Episode 3 и Episode 5'],
+    wizard: ['Тёмная серо-зелёная чаша, по полу переливаются бирюзово-зелёные магические круги и руны.', 'Круглое основание с тёмным принтом рунического кольца', 'Рунное кольцо на ободе арены', 'Круг заклинания MageDark по размеру бея'],
+    luminous: ['Серо-чёрная чаша в цветах Classic Stadium с белыми полупрозрачными магическими кругами и рунами на полу; вокруг чаши проходит внешняя круговая трасса с высоким бортиком.', 'Круглое основание с тёмным принтом рунического кольца', 'Круговая трасса вокруг борта, магический круг лежит на её покрытии', 'Бей на скорости ×1,5 и выше заскакивает на трассу и едет по ней сколько хочет, а трасса понемногу его ускоряет'],
+    grand: ['Тёмная сине-серая чаша в стиле Wizard Stadium: по полу переливаются синие магические круги и руны; вокруг чаши проходит внешняя круговая трасса с высоким бортиком.', 'Копия Luminous Stadium в стиле Wizard Stadium', 'Круглое основание с тёмным принтом рунического кольца', 'Бей на скорости ×1,5 и выше заскакивает на трассу и понемногу разгоняется'],
+    rune:   ['Копия Wizard Stadium в серых тонах: серые магические круги и руны на тёмно-сером полу.', 'Круглое основание с тёмным принтом рунического кольца', 'Рунное кольцо на ободе арены', 'Круг заклинания MageDark по размеру бея'],
+  };
+  let eyAbBuilt = false, eyArBuilt = false;
+  function eyAbilBuild() {
+    if (eyAbBuilt) return; eyAbBuilt = true;
+    const wrap = $('eyAbilIn'); wrap.innerHTML = '<p class="lead">Особые приёмы беев. Пробуждение есть у каждого бея, остальные способности — только у некоторых.</p>';
+    const aw = document.createElement('div'); aw.className = 'ab-card'; aw.style.setProperty('--tc', '#ffc94d');
+    aw.innerHTML = '<div class="ab-ico one"><div class="aw">✦</div></div><div class="ab-txt"><h4>Пробуждение</h4><small>Все беи</small><p>' + AWAKE_TXT + '</p></div>';
+    wrap.appendChild(aw);
+    const groups = new Map();
+    BUILDS.forEach(b => { const a = (LORE[b.id] || {}).ability; if (!a) return; const k = a[0] + '|' + a[1]; if (!groups.has(k)) groups.set(k, { a, beys: [] }); groups.get(k).beys.push(b); });
+    groups.forEach(g => {
+      const c = document.createElement('div'); c.className = 'ab-card'; c.style.setProperty('--tc', g.beys[0].color);
+      const ico = document.createElement('div'); ico.className = 'ab-ico' + (g.beys.length === 1 ? ' one' : '');
+      g.beys.slice(0, 6).forEach(b => { const cv = document.createElement('canvas'); cv.width = cv.height = 160; drawTop(cv, b); ico.appendChild(cv); });
+      const tx = document.createElement('div'); tx.className = 'ab-txt';
+      tx.innerHTML = '<h4></h4><small></small><p></p>';
+      tx.querySelector('h4').textContent = g.a[0]; tx.querySelector('small').textContent = 'Бей: ' + g.beys.map(b => b.blade.name).join(', '); tx.querySelector('p').textContent = g.a[1];
+      const dk0 = demoKinds(g.beys[0]);
+      if (dk0.length) { const lb = document.createElement('button'); lb.type = 'button'; lb.className = 'ey-live'; lb.textContent = '▶ Смотреть в действии'; lb.addEventListener('click', () => { sfx.uiOn(); eyTab('bey'); eySelect(BUILDS.indexOf(g.beys[0]), true); eyLive(dk0[0].k); }); tx.appendChild(lb); }
+      c.append(ico, tx); wrap.appendChild(c);
+    });
+  }
+  function eyArenaBuild() {
+    const wrap = $('eyArenasIn');
+    if (!eyArBuilt) {
+      eyArBuilt = true;
+      wrap.innerHTML = '<p class="lead">Арены, на которых проходят матчи. Иконки такие же, как в сюжетных битвах.</p><div class="ar-grid" id="arGrid"></div>';
+      ARENAS.forEach((a, i) => {
+        const inf = ARENA_INFO[a.id] || [a.note], c = document.createElement('div'); c.className = 'ar-card';
+        c.innerHTML = (ARENA_ICONS[a.id] || '') + '<h4></h4><p class="ar-note"></p><ul></ul><button type="button" class="ey-go g1">Выбрать арену</button>';
+        c.querySelector('h4').textContent = a.name; c.querySelector('.ar-note').textContent = inf[0];
+        inf.slice(1).forEach(t => { const li = document.createElement('li'); li.textContent = t; c.querySelector('ul').appendChild(li); });
+        const bt2 = c.querySelector('button'); bt2.dataset.i = i;
+        bt2.addEventListener('click', () => { setArena(i, true); sfx.uiOn(); eyArenaMark(); });
+        $('arGrid').appendChild(c);
+      });
+    }
+    eyArenaMark();
+  }
+  function eyArenaMark() {
+    document.querySelectorAll('#arGrid .ey-go').forEach(b => { const on = +b.dataset.i === curArena; b.classList.toggle('done', on); b.textContent = on ? 'Выбрана ✓' : 'Выбрать арену'; });
+  }
+  function eyTab(t) {
+    if (t === 'arena') { eyTab('bey'); const h = $('eyArHead'); if (h && h.scrollIntoView) h.scrollIntoView({ block: 'start' }); eySelectArena(ey.mode === 'arena' ? ey.arIdx : curArena); return; }
+    eyEl.dataset.tab = t;
+    document.querySelectorAll('.ey-tab').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === t)));
+    $('eyAbil').hidden = t !== 'abil'; $('eyArenas').hidden = true;
+    if (t === 'abil') { eyToModel(); eyAbilBuild(); } else { eyResize(); ey.dirty = true; }
+  }
+  document.querySelectorAll('.ey-tab').forEach(b => b.addEventListener('click', () => { sfx.uiSelect(); eyTab(b.dataset.t); }));
+
+  // ---- Story battles: episode list, dialogues with the avatars of the beys, then a match against the bot ----
+  const STORY_CHARS = {   // the portrait of every character is the avatar of their bey
+    Leyla:   { av: AVATAR, col: '#2cd4ff' },       // AquaKnife
+    Karen:   { av: MAGE_AVATAR, col: '#d04dff' },  // MageSpell
+    Dave:    { av: SUN_AVATAR, col: '#ffc21f' },   // SunDrive
+    Mio:     { av: VIBE_AVATAR, col: '#ff7a1f' },  // WizardVibe
+    Kipfel:  { av: KIP_AVATAR, col: '#3fd85a' },   // KipFeel
+    Yumi:    { av: CAT_AVATAR, col: '#ff4d57' },   // CatSlash
+    '?':     { av: null, col: '#aab4c8' },         // the player
+  };
+  const STORY = [
+    { id: 1, title: 'Episode 1', arena: 0, icon: 'bowl', me: 'aqua', foe: 'sun_rc2', win: 4, goal: 'Победить в матче', afterOn: 'lose',
+      info: 'Ваш бей: AquaKnife · Бей Leyla: SunDrive (Re-Color Line)',   // «?» fights with AquaKnife, Leyla with the green SunDrive
+      before: [['Leyla', 'Очередной лузер? Ну давай посмотрим, что ты можешь!'], ['?', 'Я покажу на что я способен']],
+      after: [['Leyla', 'И ты уверен, что такой как ты достоин быть в топах Японии?'], ['?', 'Ты не лучше, особенно после того как ты обо мне говоришь...'], ['Leyla', 'Так ты же проиграл, смысл мне слушать тебя, слабак!']] },
+    { id: 2, title: 'Episode 2', arena: 1, icon: 'x', me: 'aqua', foe: 'cat', win: 2, goal: 'Победить Юми (2 очка для победы)', afterOn: 'win',
+      info: 'Вы играете за Leyla (AquaKnife) · Бей Yumi: CatSlash',
+      before: [['Leyla', 'Юми, рада тебя видеть!'], ['Yumi', 'Лейла, здравствуй, ты же в курсе, что скоро Бей-Лига начинается?'], ['Leyla', 'Я как раз поэтому и здесь, хочу чтобы вы меня потренировали...']],
+      after: [['Yumi', 'Ты стала сильнее!'], ['Leyla', 'Рада слышать!'], ['Yumi', 'Ты обычно любишь унижать соперника?'], ['Leyla', 'Вы наставница, поэтому не могу...']] },
+    { id: 3, title: 'Episode 3', important: true, arena: 2, icon: 'burst', me: 'wizardvibe', foe: 'mage', win: 2, goal: 'Победить Карен (2 очка для победы)', afterOn: 'win', cast: ['Mio', 'Leyla', 'Karen'],
+      info: 'Вы играете за Mio (WizardVibe) · Бей Karen: MageSpell',
+      before: [['Mio', 'Бей-Лига началась, готова к бою?'], ['Karen', 'Ещё как, особенно готова уничтожить твой Бей.'], ['Leyla', 'Мио, берегись! Она очень опасна!']],
+      after: [['Karen', 'Я стану Топ-1 Японии! И уничтожу каждый Бей!'], ['Leyla', 'Разве, ты по-моему уже не Топ-1'], ['Mio', 'Тебя только это и волнует? Разве Бейблейд это не игра?'], ['Leyla', 'Мио, ты права! Бейблейд игра, и на турнирах мы просто играем!'], ['Mio', 'Мы остановим тебя Карен!']] },
+    { id: 4, title: 'Episode 4', arena: 0, icon: 'bowl', me: 'wizardvibe', foe: 'aqua', win: 2, goal: 'Победить Лейлу (2 очка для победы)', afterOn: 'win',
+      info: 'Вы играете за Mio (WizardVibe) · Бей Leyla: AquaKnife',
+      before: [['Mio', 'Что с Карен? Она ведь раньше не уничтожала Беи!'], ['Leyla', 'Она когда-то впервые уничтожила чужой Бей, ей это понравилось...'], ['Mio', 'Ладно давай тренироваться, а то мы не сможем остановить Карен']],
+      after: [['Leyla', 'А ты хороша!'], ['Mio', 'Спасибо, я стараюсь получать от Бейблейда удовольствие...'], ['Leyla', 'Ты явно хороший человек, особенно в Бейблейде!'], ['Mio', 'Мы остановим Карен, я обещаю!']] },
+    { id: 5, title: 'Episode 5', important: true, arena: 2, icon: 'burst', me: 'kip', foe: 'aqua', win: 2, goal: 'Победить Лейлу (2 очка для победы)', afterOn: 'win',
+      info: 'Вы играете за Kipfel (KipFeel) · Бей Leyla: AquaKnife',
+      before: [['Kipfel', 'Привет мои Бей-Фанаты! Сегодня очень важный день для меня!'], ['Leyla', 'Ого и какой же!?'], ['Kipfel', 'Первый бой в Бей-Лиге! Только я переживаю...'], ['Leyla', 'Что случилось?'], ['Kipfel', 'Карен, я здесь чтобы отомстить ей... Мой KipFeel остановит её!', { bey: 'kip' }], ['Leyla', 'Давай к делу! Бой сам себя не начнёт!']],
+      after: [['Leyla', 'А ты тоже хороша!'], ['Kipfel', 'Спасибо, я старалась выложится по полной!'], ['Leyla', 'Только вот Карен нам всё равно пока что не победить...'], ['Kipfel', 'Это да... Ладно с меня хватит этой Айдол жизни...'], ['Leyla', 'Ты вот так бросишь всё?'], ['Kipfel', 'Мы должны победить Карен, иначе она уничтожит Бейблейд в Японии']] },
+  ];
+  try { JSON.parse(localStorage.getItem('bbnStory') || '[]').forEach(id => { story.done[id] = true; }); } catch (_) {}
+  const storySave = () => { try { localStorage.setItem('bbnStory', JSON.stringify(Object.keys(story.done).map(Number))); } catch (_) {} };
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // small icon of the Classic Stadium (dark grey bowl, dark red cross, dark blue circles)
+  const ARENA_ICONS = {};
+  ARENA_ICONS.bowl = '<svg viewBox="0 0 132 92" aria-hidden="true"><ellipse cx="66" cy="50" rx="62" ry="38" fill="#1b1b1e" stroke="#3a3a3e" stroke-width="2"/><ellipse cx="66" cy="46" rx="52" ry="31" fill="#2a2a2e" stroke="#0e0e10" stroke-width="2"/><g stroke="#161618" stroke-width="1" fill="none" opacity=".9"><path d="M30 38l6-3.5 6 3.5v7l-6 3.5-6-3.5zM42 45l6-3.5 6 3.5v7l-6 3.5-6-3.5zM54 38l6-3.5 6 3.5v7l-6 3.5-6-3.5zM78 38l6-3.5 6 3.5v7l-6 3.5-6-3.5zM90 45l6-3.5 6 3.5v7l-6 3.5-6-3.5z"/></g><path d="M20 46H112M66 17V75" stroke="#7a0c16" stroke-width="1.6"/><ellipse cx="66" cy="46" rx="40" ry="24" fill="none" stroke="#1c3f9c" stroke-width="2"/><ellipse cx="66" cy="46" rx="14" ry="8.5" fill="none" stroke="#1c3f9c" stroke-width="2"/><ellipse cx="66" cy="46" rx="2.6" ry="1.6" fill="#050507"/></svg>';
+  // Burst Stadium: almost black floor, red circles, teal cross
+  ARENA_ICONS.burst = '<svg viewBox="0 0 132 92" aria-hidden="true"><path d="M6 52L66 76 126 52 126 60 66 86 6 60z" fill="#15161a"/><ellipse cx="66" cy="46" rx="62" ry="38" fill="#141417" stroke="#3a3a40" stroke-width="2"/><ellipse cx="66" cy="46" rx="52" ry="31" fill="#08080b" stroke="#0e0e12" stroke-width="2"/><path d="M20 46H112M66 17V75" stroke="#46ebcd" stroke-width="1.6"/><ellipse cx="66" cy="46" rx="40" ry="24" fill="none" stroke="#ff3b4a" stroke-width="2.2"/><ellipse cx="66" cy="46" rx="14" ry="8.5" fill="none" stroke="#ff3b4a" stroke-width="2.2"/><ellipse cx="66" cy="46" rx="2.6" ry="1.6" fill="#050507"/></svg>';
+  // League Stadium: dark violet floor, cyan circles, orange cross, orange arrow on the square base
+  ARENA_ICONS.x = '<svg viewBox="0 0 132 92" aria-hidden="true"><path d="M66 60L10 44 66 28 122 44z" fill="#0c0e12" opacity="0"/><path d="M6 52L66 76 126 52 126 60 66 86 6 60z" fill="#1a1d24"/><ellipse cx="66" cy="46" rx="62" ry="38" fill="#1d1a20" stroke="#4a444d" stroke-width="2"/><ellipse cx="66" cy="46" rx="52" ry="31" fill="#26232f" stroke="#0e0d13" stroke-width="2"/><path d="M20 46H112M66 17V75" stroke="#e0782a" stroke-width="1.6"/><ellipse cx="66" cy="46" rx="40" ry="24" fill="none" stroke="#2cd4ff" stroke-width="2.2"/><ellipse cx="66" cy="46" rx="14" ry="8.5" fill="none" stroke="#2cd4ff" stroke-width="2.2"/><path d="M52 78L66 86 80 78 66 82z" fill="#e0782a"/><ellipse cx="66" cy="46" rx="2.6" ry="1.6" fill="#050507"/></svg>';
+
+  // Wizard Stadium (dark grey-green bowl, teal circles) and Rune Stadium (same in grey): round base with a dark rune ring print, rune ring on the rim
+  const runeIcon = p => '<svg viewBox="0 0 132 92" aria-hidden="true"><ellipse cx="66" cy="50" rx="62" ry="38" fill="' + p.base2 + '" stroke="' + p.edge + '" stroke-width="1.5"/><ellipse cx="66" cy="46" rx="62" ry="38" fill="' + p.base + '" stroke="' + p.edge + '" stroke-width="2"/><ellipse cx="66" cy="46" rx="58" ry="35.5" fill="none" stroke="#020303" stroke-width="3" stroke-dasharray="2 2.6" opacity=".75"/><ellipse cx="66" cy="46" rx="50" ry="30" fill="' + p.rim + '" stroke="' + p.rimE + '" stroke-width="2"/><ellipse cx="66" cy="46" rx="46" ry="27.5" fill="none" stroke="' + p.glow + '" stroke-width="2.4" stroke-dasharray="2.4 3" opacity=".8"/><ellipse cx="66" cy="46" rx="41" ry="24.5" fill="' + p.floor + '" stroke="' + p.rimE + '" stroke-width="1.6"/><ellipse cx="66" cy="46" rx="31" ry="18.2" fill="none" stroke="' + p.glow + '" stroke-width="2"/><ellipse cx="66" cy="46" rx="22" ry="12.9" fill="none" stroke="' + p.ring + '" stroke-width="1.6"/><ellipse cx="66" cy="46" rx="13" ry="7.6" fill="none" stroke="' + p.glow + '" stroke-width="2"/><ellipse cx="66" cy="46" rx="2.6" ry="1.6" fill="#030505"/></svg>';
+  ARENA_ICONS.wizard = runeIcon({ base2: '#080c0b', base: '#0d1312', edge: '#2a3a35', rim: '#16201d', rimE: '#3f574f', floor: '#0a120f', glow: '#3de8b8', ring: '#3c5450' });
+  ARENA_ICONS.luminous = runeIcon({ base2: '#0a0a0c', base: '#141416', edge: '#323236', rim: '#36363a', rimE: '#74747a', floor: '#1d1d20', glow: '#ffffff', ring: '#505055' });
+  ARENA_ICONS.grand = runeIcon({ base2: '#050608', base: '#0b0f16', edge: '#2b3544', rim: '#1a212c', rimE: '#59708c', floor: '#09101c', glow: '#4cc9ff', ring: '#3a4a5f' });
+  ['luminous', 'grand'].forEach(id => { ARENA_ICONS[id] = ARENA_ICONS[id].replace('</svg>', '<ellipse cx=\"66\" cy=\"46\" rx=\"64.5\" ry=\"40.5\" fill=\"none\" stroke=\"#f2c14e\" stroke-width=\"1.6\" stroke-dasharray=\"5 3\"/><rect x=\"92\" y=\"70\" width=\"36\" height=\"18\" rx=\"5\" fill=\"#f2c14e\"/><text x=\"110\" y=\"83\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" font-family=\"sans-serif\" fill=\"#1a1200\">ES</text></svg>'); });
+  ARENA_ICONS.rune = runeIcon({ base2: '#0a0a0b', base: '#111113', edge: '#38393e', rim: '#1d1d20', rimE: '#5b5c61', floor: '#101012', glow: '#aeb0b8', ring: '#6a6c72' });
+  function storyBuild() {
+    $('stCount').textContent = Object.keys(story.done).length + ' / ' + STORY.length;
+    $('stList').innerHTML = '';
+    STORY.forEach(ep => {
+      const f = ep.before[0], b = document.createElement('button'); b.type = 'button'; b.className = 'st-card' + (ep.important ? ' imp' : '');
+      b.innerHTML = '<div class="st-txt"><h3 class="st-ep">' + esc(ep.title) + (ep.important ? '<span class="st-imp">★ Важный</span>' : '') + (story.done[ep.id] ? '<span class="st-done">Пройден</span>' : '') + '</h3>' +
+        '<p class="st-start"><b>' + esc(f[0]) + ':</b> ' + esc(f[1]) + '</p><div class="st-goal">Задача: <b>' + esc(ep.goal) + '</b><br>' + esc(ep.info) + '</div></div>' +
+        '<div class="st-arena">' + ARENA_ICONS[ep.icon] + '<span>' + esc(ARENAS[ep.arena].name) + '</span></div>';
+      b.addEventListener('click', () => { sfx.uiSelect(); storyPlay(ep); });
+      $('stList').appendChild(b);
+    });
+  }
+  function storyOpen() {
+    UI.ency = true; held.clear(); bt.u1 = bt.d1 = bt.u2 = bt.d2 = false; sfx.uiOpen();
+    storyBuild(); $('story').hidden = false; $('tStory').setAttribute('aria-expanded', 'true'); $('stClose').focus({ preventScroll: true });
+  }
+  function storyClose() { $('story').hidden = true; $('tStory').setAttribute('aria-expanded', 'false'); UI.ency = false; sfx.uiClose(); $('tStory').focus({ preventScroll: true }); }
+  // dialogue: portraits left and right, typewriter text, click / Enter / Space to go on, Esc to skip
+  const dlg = { lines: [], i: 0, tm: 0, full: '', pos: 0, done: null };
+  const dlgOn = () => !$('dlg').hidden;
+  function dlgLine() {
+    const ln = dlg.lines[dlg.i], name = ln[0];
+    [...$('dlgStage').children].forEach(el => el.classList.toggle('on', el.dataset.n === name));
+    const c = STORY_CHARS[name] || STORY_CHARS['?'];
+    $('dlgBox').style.setProperty('--cc', c.col); $('dlgName').textContent = name;
+    const ex = ln[2], bb = $('dlgBey'), bd = ex && ex.bey ? BUILDS.find(b => b.id === ex.bey) : null;   // ln[2] = { bey: id }: picture of that bey in the middle of the screen
+    if (bd) { drawTop($('dlgBeyCv'), bd); $('dlgBeyName').textContent = bd.blade.name; $('dlgBeyKind').textContent = ex.caption || ('Бей типа «' + bd.kind + '»'); bb.style.setProperty('--bc', bd.color); bb.hidden = false; } else bb.hidden = true;
+    dlg.full = ln[1]; dlg.pos = 0; $('dlgText').textContent = ''; clearInterval(dlg.tm);
+    dlg.tm = setInterval(() => { dlg.pos++; $('dlgText').textContent = dlg.full.slice(0, dlg.pos); if (dlg.pos >= dlg.full.length) clearInterval(dlg.tm); }, 22);
+  }
+  function dlgNext() {
+    if (dlg.pos < dlg.full.length) { clearInterval(dlg.tm); dlg.pos = dlg.full.length; $('dlgText').textContent = dlg.full; return; }
+    if (++dlg.i >= dlg.lines.length) return dlgEnd();
+    sfx.uiClick(); dlgLine();
+  }
+  function dlgEnd() { clearInterval(dlg.tm); $('dlg').hidden = true; $('dlgBey').hidden = true; const f = dlg.done; dlg.done = null; if (f) f(); }
+  function dialogue(title, lines, onDone, cast) {   // cast: order of the portraits from left to right (default: order of the first lines, «?» goes last)
+    const who = cast ? cast.slice() : []; lines.forEach(l => { if (!who.includes(l[0])) who.push(l[0]); });
+    if (!cast && who[0] === '?' && who.length > 1) who.push(who.shift());
+    dlg.lines = lines; dlg.i = 0; dlg.done = onDone;
+    $('dlgStage').innerHTML = '';
+    who.forEach(n => {
+      const c = STORY_CHARS[n] || STORY_CHARS['?'], el = document.createElement('div'); el.className = 'dlg-p'; el.dataset.n = n; el.style.setProperty('--cc', c.col);
+      el.innerHTML = '<div class="dlg-av' + (c.av ? '' : ' q') + '">' + (c.av ? '<img alt="" src="' + c.av + '">' : '?') + '</div><span class="dlg-pn">' + esc(n) + '</span>';
+      $('dlgStage').appendChild(el);
+    });
+    $('dlgTitle').textContent = title; $('dlg').hidden = false; dlgLine();
+  }
+  $('dlg').addEventListener('click', e => { if (e.target.id === 'dlgSkip') return dlgEnd(); dlgNext(); });
+  window.addEventListener('keydown', e => {
+    if (dlgOn()) { if (e.code === 'Escape') { e.preventDefault(); e.stopPropagation(); dlgEnd(); } else if (['Enter', 'Space', 'ArrowRight'].includes(e.code)) { e.preventDefault(); e.stopPropagation(); if (!e.repeat) dlgNext(); } }
+    else if (!$('story').hidden && e.code === 'Escape') { e.preventDefault(); storyClose(); }
+  }, true);
+  function storyPlay(ep) {   // dialogue before the battle, then the battle itself
+    $('story').hidden = true;
+    dialogue(ep.title + ' · До битвы', ep.before, () => storyBattle(ep), ep.cast);
+  }
+  function storyBattle(ep) {
+    story.saved = { s0: sel[0], s1: sel[1], arena: curArena, bot: BOT_ON.v };
+    story.cur = ep; story.busy = false;
+    sel[0] = Math.max(0, BUILDS.findIndex(b => b.id === ep.me)); sel[1] = Math.max(0, BUILDS.findIndex(b => b.id === ep.foe)); BOT_ON.v = true; $('tBot').setAttribute('aria-pressed', 'true');
+    WIN = ep.win || 4; paint(); setArena(ep.arena, false); sc = [0, 0]; matchDone = false; newRound();
+    $('stChipTx').textContent = 'Сюжет · ' + ep.title + ' · ' + ep.goal;
+    $('stChip').hidden = false; UI.ency = false; $('stage').focus({ preventScroll: true });
+    appEl.classList.add('lc', 'rc'); $('tabL').setAttribute('aria-expanded', 'false'); $('tabR').setAttribute('aria-expanded', 'false'); layoutStage();   // на время сюжетной битвы панели беев закрыты
+  }
+  function storyRestore() {   // back to the usual free play settings
+    const sv = story.saved; story.cur = null; story.busy = false; $('stChip').hidden = true; WIN = 4;
+    if (sv) { sel[0] = sv.s0; sel[1] = sv.s1; BOT_ON.v = sv.bot; $('tBot').setAttribute('aria-pressed', String(sv.bot)); paint(); setArena(sv.arena, false); }
+    sc = [0, 0]; matchDone = false; newRound();
+  }
+  function storyEnd(won) {
+    const ep = story.cur; if (!ep) return;
+    UI.ency = true; held.clear(); bt.u1 = bt.d1 = bt.u2 = bt.d2 = false;
+    if (won) { story.done[ep.id] = true; storySave(); sfx.win(); }
+    const back = () => { storyRestore(); storyOpen(); };
+    if ((won ? 'win' : 'lose') === ep.afterOn) dialogue(ep.title + ' · После битвы', ep.after, back, ep.cast);   // the dialogue after the battle belongs to one outcome
+    else back();
+  }
+  $('tStory').addEventListener('click', storyOpen);
+  $('stClose').addEventListener('click', storyClose);
+  $('stExit').addEventListener('click', () => { if (!story.cur) return; UI.ency = true; storyRestore(); storyOpen(); });
   $('tSplash').addEventListener('click', () => { if (window.BBN_UI.replaySplash) window.BBN_UI.replaySplash(); });
   window.addEventListener('keydown', e => {
     if (!ey.open) return;
@@ -2709,9 +3403,293 @@ window.BBN_UI = { splash: true, ency: false };
   });
   eyEl.addEventListener('pointerout', ev => { if (ev.target.closest && ev.target.closest('button') === eyHov) eyHov = null; });
 
+  // ---- Энциклопедия: арены и способности «в действии». Внутри энциклопедии работает настоящий движок игры ----
+  const demo = { on: false, kind: '', t: 0, c1: { up: false, dn: false }, c2: { up: false, dn: false }, hero: 0, foe: 1, act: 0, s: {}, steps: [], cur: -1, saved: null, home: null, lastBars: 0 };
+  const eyDemoEl = $('eyDemo'), eyDemoCap = $('eyDemoCap'), eyDemoBars = $('eyDemoBars');
+  const idxOf = id => BUILDS.findIndex(b => b.id === id);
+  function demoKinds(b) {
+    const k = [];
+    if (b.dome) k.push({ k: 'dome', label: b.wall ? 'Воздушная стена' : 'Купол' });
+    if (b.mage) k.push({ k: 'mage', label: b.edgeBoost ? 'Тёмная магия и разгон' : 'Магия' });
+    if (b.bounce) k.push({ k: 'bounce', label: 'Рикошет' });
+    if (b.chrono) k.push({ k: 'chrono', label: 'Время' });
+    return k;
+  }
+  const CAM = { top: 0.95, angle: 0.6, side: 0.3 };
+  function demoActs(kind, b) {
+    const N = b.blade.name, wall = b.wall ? 'воздушная стена' : 'купол';
+    if (kind === 'dome') return [{ foe: 'cat', title: N + ': ' + (b.wall ? 'воздушная стена' : 'купол'), steps: [
+      'Бей встаёт точно в центр арены и держится там.',
+      'Вокруг поднимается ' + wall + ': соперник не может войти внутрь.',
+      'Каждый удар соперника разгоняет бея (×1,3) и замедляет соперника. Над беем виден множитель.',
+      'Разгон дошёл до предела (случайно от ×3 до ×5), и ' + wall + ' исчезает. Скорость остаётся и плавно спадает.'] }];
+    if (kind === 'mage') return [
+      { foe: 'licat', title: N + ': магия против купола LoliCat', steps: [
+        'Бей идёт к борту арены и скользит вдоль него.',
+        'Через 2 секунды вокруг открывается магический круг с рунами, появляются тёмные частицы.' + (b.edgeBoost ? ' У борта он ещё и разгоняется.' : ''),
+        'Бей несётся к центру. Колдовство сильнее щита: купол LoliCat разлетается.',
+        'Заклинание потрачено. Купол LoliCat восстановится только через несколько секунд.'] },
+      { foe: 'cat', title: N + ': магия против обычного бея', steps: [
+        'Бей идёт к борту арены и скользит вдоль него.',
+        'Через 2 секунды открывается магический круг: заклинание готово и держится до первого столкновения.',
+        'Бей идёт на сближение с соперником.',
+        'Удар под заклинанием на 70% сильнее (×1,7) и отбрасывает дальше. Смотрите полоски вращения справа.'] }];
+    if (kind === 'chrono') return [
+      { foe: 'cat', title: N + ': зона времени в центре', steps: [
+        'Бей встаёт точно в центр арены и держится там.',
+        'Под ним открывается небольшая золотая зона с часовым циферблатом.',
+        'Соперник заходит в зону: его скорость падает, а SunChronos разгоняется.',
+        'Чем дольше соперник в зоне, тем сильнее разрыв. Над беем виден множитель.'] },
+      { foe: 'cat', title: N + ': кража скорости у борта', steps: [
+        'Бей уходит к борту и скользит вдоль него.',
+        'Через полсекунды вокруг вспыхивает золотое кольцо с рунами.',
+        'Скорость соперника золотым потоком перетекает к SunChronos: соперник замедляется.',
+        'SunChronos набирает ход, и его можно бросать в атаку на ослабевшего соперника.'] }];
+    if (kind === 'bounce') return [{ foe: 'cat', title: N + ': рикошет', steps: [
+      'Бей идёт к борту арены.',
+      'Внешнее пластиковое лезвие отбрасывает его от борта. Каждый отскок разгоняет в 1,3 раза.',
+      'Разгон дошёл до предела (случайно ×3–×5), и бей летит на соперника на полной скорости.',
+      'Столкновение: разогнанный бей бьёт сильнее и дальше отбрасывает соперника.'] }];
+    return [{ foe: null, title: '', steps: [] }];
+  }
+  function demoSetCap() {
+    const a = demo.acts[demo.act % demo.acts.length], tc = BUILDS[demo.hero].color;
+    eyDemoCap.style.setProperty('--tc', tc);
+    if (demo.kind === 'arena') { const A0 = ARENAS[curArena], inf = ARENA_INFO[A0.id] || [A0.note]; eyDemoCap.innerHTML = '<b>' + A0.name + ' в действии</b><div>' + inf[0] + '</div>'; eyDemoBars.hidden = true; return; }
+    eyDemoCap.innerHTML = '<b>' + a.title + (demo.acts.length > 1 ? ' (' + (demo.act % demo.acts.length + 1) + '/' + demo.acts.length + ')' : '') + '</b><ol>' + a.steps.map((t, i) => '<li data-n="' + (i + 1) + '">' + t + '</li>').join('') + '</ol>';
+    demo.cur = -1; eyDemoBars.hidden = false;
+    eyDemoBars.innerHTML = [0, 1].map(i => '<div class="db"><span id="dbn' + i + '"></span><b id="dbv' + i + '"></b><div class="meter"><i id="dbb' + i + '"></i></div></div>').join('');
+  }
+  function demoStep(n) {
+    if (n === demo.cur) return; demo.cur = n;
+    [...eyDemoCap.querySelectorAll('li')].forEach((li, i) => { li.classList.toggle('on', i === n); li.classList.toggle('past', i < n); });
+  }
+  function demoReset() {
+    const a = demo.acts[demo.act % demo.acts.length];
+    const foeIdx = demo.kind === 'arena' ? sel[1] : idxOf(a.foe);
+    pl = [mkBey(BUILDS[demo.hero], A.r0[0], Math.PI, 1), mkBey(BUILDS[foeIdx], A.r0[1], 0, 1)];
+    phase = 'play'; phaseT = 0; hitCD = 0; sparks.length = 0; dust.length = 0; demo.t = 0; demo.s = {}; demo.cur = -1; lastMM = [-1, -1];
+    demoSetCap();
+    $('dbn0') && ($('dbn0').textContent = BUILDS[demo.hero].blade.name); $('dbn1') && ($('dbn1').textContent = BUILDS[foeIdx].blade.name);
+    [0, 1].forEach(i => { const e = $('dbb' + i); if (e) e.style.background = grad(BUILDS[i ? foeIdx : demo.hero]); });
+  }
+  function demoUpdate(dt) {
+    demo.t += dt;
+    const h = pl[0], f = pl[1], s = demo.s, go = (p, r, tol = 0.02) => ({ up: p.r < r - tol, dn: p.r > r + tol });
+    let c1 = { up: false, dn: false }, c2 = { up: false, dn: false }, step = 0, next = false;
+    if (demo.kind === 'dome') {
+      c1 = { up: false, dn: true };
+      if (h.dm.on) s.on = true; if (s.on && !h.dm.on && !s.gone) { s.gone = true; s.tg = demo.t; }
+      if (s.gone) c2 = go(f, 1.0);
+      else if (!h.dm.on || h.dm.t < 0.8) c2 = go(f, 1.05);
+      else c2 = go(f, ((demo.t * 0.62) % 1) < 0.5 ? 0.05 : 1.15);
+      step = s.gone ? 3 : (h.dm.on && h.dm.t > 0.8) ? (h.spd > 1.3 ? 2 : 1) : 0;
+      if (s.gone && demo.t - s.tg > 3.2) next = true;
+    } else if (demo.kind === 'mage') {
+      const vs = demo.act % 2 === 0;
+      if (h.mg.on) s.on = true; if (s.on && !h.mg.on && !s.used) { s.used = true; s.tu = demo.t; }
+      if (vs) { c2 = { up: false, dn: true }; c1 = !s.on ? { up: true, dn: false } : !s.used ? { up: false, dn: true } : go(h, 0.9); }
+      else { c2 = go(f, 0.8); c1 = !s.on ? { up: true, dn: false } : !s.used ? go(h, f.r) : go(h, f.r); }
+      if (s.on && s.ton == null) s.ton = demo.t;
+      if (s.on && !s.used && demo.t - s.ton < 1.3) c1 = { up: true, dn: false }; // hold the circle for a moment, then dive
+      step = !s.on ? 0 : !s.used ? (demo.t - s.ton < 1.3 ? 1 : 2) : 3;
+      if (s.used && demo.t - s.tu > 3.4) next = true;
+    } else if (demo.kind === 'chrono') {
+      const zone = demo.act % 2 === 0, Z = h.cz;
+      pl.forEach(p => { if (p.st < 0.35) p.st = 1; });
+      if (zone) {
+        c1 = { up: false, dn: true };
+        if (Z.on && Z.t > 0.8) s.on = s.on || demo.t;
+        c2 = !s.on ? go(f, 1.1) : go(f, 0.6);
+        if (Z.inZ > 0.5) s.inz = s.inz || demo.t;
+        step = !s.on ? 0 : !s.inz ? 1 : (f.spd < 0.8 ? 3 : 2);
+      } else {
+        c1 = { up: true, dn: false }; c2 = go(f, 0.9);
+        if (Z.link > 0.5) s.lk = s.lk || demo.t;
+        step = !s.lk ? (Z.edge > 0.1 ? 1 : 0) : (h.spd > 1.8 ? 3 : 2);
+      }
+      if (demo.t > 12) next = true;
+    } else if (demo.kind === 'bounce') {
+      c2 = go(f, 0.8);
+      if (h.spd >= h.bGoal - 0.02) s.fast = s.fast || demo.t;
+      c1 = s.fast ? go(h, f.r) : { up: true, dn: false };
+      if (hitCD > 0.3 && s.fast && !s.hit) { s.hit = demo.t; }
+      step = s.hit ? 3 : s.fast ? 2 : h.spd > 1.05 ? 1 : 0;
+      if (s.hit && demo.t - s.hit > 3.2) next = true;
+      if (s.fast && demo.t - s.fast > 9) next = true;
+    } else { // arena: both beys wander
+      [h, f].forEach((p, i) => {
+        s['t' + i] = (s['t' + i] || 0) - dt;
+        if (s['t' + i] <= 0) { s['t' + i] = 1.2 + Math.random() * 1.8; const opts = [0.15, 0.5, 0.8, 1.1, RMAX]; s['r' + i] = opts[(Math.random() * opts.length) | 0]; }
+      });
+      c1 = go(h, s.r0); c2 = go(f, s.r1);
+      pl.forEach(p => { if (p.st < 0.35) p.st = 1; });
+      if (demo.t > 90) next = true;
+    }
+    if (demo.t > 30 && demo.kind !== 'arena') next = true;
+    demo.c1 = c1; demo.c2 = c2;
+    if (demo.kind !== 'arena') {
+      demoStep(step);
+      if (demo.t - demo.lastBars > 0.06) { // spin and speed readout
+        demo.lastBars = demo.t;
+        pl.forEach((p, i) => { const e = $('dbb' + i), v = $('dbv' + i); if (e) e.style.width = (Math.max(0, p.st) * 100).toFixed(0) + '%'; if (v) v.textContent = p.spd > 1.02 || p.spd < 0.98 ? '×' + p.spd.toFixed(1) : ''; });
+      }
+    }
+    if (next) { demo.act++; demoReset(); }
+  }
+  function demoStart(kind, heroIdx, arenaIdx) {
+    if (story.cur) return false;
+    if (!demo.on) {
+      demo.saved = { pl, phase, phaseT, hitCD, sc: sc.slice(), matchDone, arena: curArena, K, bot: BOT_ON.v, sparks: sparks.splice(0), dust: dust.splice(0), fresh: false };
+      BOT_ON.v = false; demo.home = { parent: stage.parentNode, next: stage.nextSibling };
+      eyView.hidden = true; eyDemoEl.hidden = false; eyDemoEl.insertBefore(stage, eyDemoEl.firstChild);
+    }
+    K = CAM.angle; demo.kind = kind; demo.hero = heroIdx; demo.act = 0;
+    demo.acts = kind === 'arena' ? [{ foe: null, title: '', steps: [] }] : demoActs(kind, BUILDS[heroIdx]);
+    if (arenaIdx != null && arenaIdx !== curArena) setArena(arenaIdx, false); else resize();
+    demo.on = true; demoReset(); last = 0;
+    return true;
+  }
+  function demoStop() {
+    if (!demo.on) return;
+    const S = demo.saved; demo.on = false;
+    K = S.K; eyDemoEl.hidden = true; eyView.hidden = false;
+    demo.home.parent.insertBefore(stage, demo.home.next);
+    BOT_ON.v = S.bot; pl = S.pl; phase = S.phase; phaseT = S.phaseT; hitCD = S.hitCD; sc = S.sc; matchDone = S.matchDone;
+    sparks.length = 0; dust.length = 0; sparks.push(...S.sparks); dust.push(...S.dust);
+    setArena(S.arena, S.fresh); resize(); lastMM = [-1, -1]; last = 0; demo.saved = null;
+    ey.dirty = true; eyResize();
+  }
+  // controls of the encyclopedia viewer: model / live / arena
+  const eyGrp = {}; document.querySelectorAll('.ey-ctl [data-g]').forEach(g => { eyGrp[g.dataset.g] = g; });
+  function eyCtlMode(m) {
+    ey.mode = m;
+    ['rot', 'parts', 'exaw'].forEach(k => { eyGrp[k].hidden = m !== 'model'; });
+    eyGrp.angle.hidden = m === 'live';
+    $('eyModeGrp').hidden = m === 'arena' || !ey.dk.length;
+    $('eyDemoK').hidden = m !== 'live' || ey.dk.length < 2;
+    $('eyDemoGrp').hidden = m === 'model';
+    $('eyDemoAr').hidden = m !== 'live';
+    $('eyMdModel').setAttribute('aria-pressed', String(m !== 'live')); $('eyMdLive').setAttribute('aria-pressed', String(m === 'live'));
+    const hint = eyView.querySelector('.ey-hint'); if (hint) hint.hidden = m !== 'model';
+  }
+  function eyToModel() {
+    if (demo.on) demoStop();
+    eyCtlMode('model'); ey.liveAr = -1;
+    eyAngles.forEach(b => b.removeAttribute('aria-pressed'));
+  }
+  function eyBuildLiveCtl() {
+    const k = $('eyDemoK'); k.innerHTML = '';
+    ey.dk.forEach(d => { const b = document.createElement('button'); b.type = 'button'; b.className = 'ey-btn'; b.dataset.k = d.k; b.textContent = d.label; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { sfx.uiClick(); eyLive(d.k); }); k.appendChild(b); });
+    const ar = $('eyDemoAr'); ar.innerHTML = '';
+    ARENAS.forEach((a, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'ey-btn'; b.textContent = a.name.replace(' Stadium', ''); b.dataset.i = i; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { sfx.uiClick(); ey.liveAr = i; setArena(i, false); demoReset(); eyLiveMark(); }); ar.appendChild(b); });
+  }
+  function eyLiveMark() {
+    document.querySelectorAll('#eyDemoK .ey-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === demo.kind)));
+    document.querySelectorAll('#eyDemoAr .ey-btn').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === curArena)));
+  }
+  function eyLive(kind) {
+    if (ey.mode === 'arena') return;
+    if (!ey.dk.length) return;
+    if (ey.aw) eyAwake(false);
+    eyBuildLiveCtl(); eyCtlMode('live');
+    if (!demoStart(kind, ey.idx, ey.liveAr >= 0 ? ey.liveAr : curArena)) { eyCtlMode('model'); return; }
+    eyInfo.style.setProperty('--tc', BUILDS[ey.idx].color);
+    eyLiveMark();
+  }
+  function arenaCam(a) {
+    ey.cam = a; K = CAM[a]; resize();
+    eyAngles.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.angle === a)));
+  }
+  function eyArenaInfoHtml(i) {
+    const a = ARENAS[i], inf = ARENA_INFO[a.id] || [a.note];
+    return '<div><span class="ey-codebig">' + arCode(i) + '</span><h3>' + a.name + '</h3></div>' +
+      '<div class="ey-sub"><span class="ey-chip">Арена</span><span class="ey-chip">Ø ' + Math.round(a.R1 * 200) + ' мм</span>' + (a.rail ? '<span class="ey-chip">Рельс</span>' : '') + (a.flat ? '<span class="ey-chip">Плоский борт</span>' : '') + (a.loop ? '<span class="ey-chip">Круговая трасса</span>' : '') + '</div>' +
+      '<p class="ey-tag">' + inf[0] + '</p>' +
+      '<h4 class="ey-sec">Устройство</h4><table class="ey-parts"><tbody>' + inf.slice(1).map((t, j) => '<tr><th>' + ['Чаша', 'Основание', 'Особенность'][j] + '</th><td>' + t + '</td></tr>').join('') + '</tbody></table>' +
+      '<h4 class="ey-sec">Как смотреть</h4><p class="sm">В центре идёт настоящий матч ваших двух беев, так что арена показана в действии: чаша, линии, руны и борт. Кнопки «Сверху», «Под углом» и «Сбоку» меняют наклон камеры, «Повторить» запускает показ заново.</p>' +
+      (a.loop ? '<div class="ey-abil"><b>Круговая трасса</b>Если бей разогнан до ×1,5 и быстрее (например, после «Пробуждения») и упирается в борт, он запрыгивает на внешнюю трассу и несколько секунд мчится по ней на более высокой скорости. С трассы по бею из чаши ударить нельзя. Вернуться раньше можно кнопкой «Ближе к центру».</div>' : '') +
+      (a.rail ? '<div class="ey-abil"><b>Рельс</b>Рельс у дальнего борта ускоряет бей, который проходит под ним.</div>' : '') +
+      '<div class="ey-go-row"><button type="button" class="ey-go g1" id="arPick">Выбрать арену</button></div>';
+  }
+  function eySelectArena(i) {
+    if (ey.mode === 'model' && ey.aw) eyAwake(false);
+    ey.mode = 'arena'; ey.arIdx = i;
+    eyTiles.forEach(t => t.btn.setAttribute('aria-pressed', 'false'));
+    eyArTiles.forEach((t, j) => t.setAttribute('aria-pressed', String(j === i)));
+    const a = ARENAS[i];
+    eyInfo.style.setProperty('--tc', ARENA_COL[a.id] || '#aab4c8');
+    eyInfo.innerHTML = eyArenaInfoHtml(i); eyInfo.scrollTop = 0;
+    $('eyHeadName').textContent = arCode(i) + ' ' + a.name;
+    eyCtlMode('arena');
+    if (!demoStart('arena', sel[0], i)) { eyToModel(); return; }
+    eyDemoCap.style.setProperty('--tc', ARENA_COL[a.id] || '#aab4c8');
+    arenaCam('angle');
+    const mark = () => { const on = demo.saved && demo.saved.arena === i; const b = $('arPick'); if (b) { b.classList.toggle('done', !!on); b.textContent = on ? 'Выбрана ✓' : 'Выбрать арену'; } };
+    $('arPick').addEventListener('click', () => { demo.saved.arena = i; demo.saved.fresh = true; sfx.uiOn(); mark(); });
+    mark();
+    const t = eyArTiles[i]; if (t && t.scrollIntoView) t.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+  $('eyAb').addEventListener('click', () => { sfx.uiOn(); if (ey.dk.length) eyLive(ey.dk[0].k); });
+  $('eyMdModel').addEventListener('click', () => { sfx.uiClick(); eyToModel(); });
+  $('eyMdLive').addEventListener('click', () => { sfx.uiClick(); if (ey.dk.length) eyLive(ey.dk[0].k); });
+  $('eyReplay').addEventListener('click', () => { sfx.uiClick(); if (demo.on) { demo.act = 0; demoReset(); } });
+
+  // ---- Раскладка: арена получает свободную область, панели её не закрывают ----
+  const topEl = document.querySelector('.top'), mini1El = document.querySelector('.mini-1');
+  topEl.appendChild($('stChip'));
+  const menuBtn = document.createElement('button'); menuBtn.id = 'tMenu'; menuBtn.type = 'button'; menuBtn.textContent = '☰'; menuBtn.setAttribute('aria-label', 'Меню'); menuBtn.setAttribute('aria-expanded', 'false');
+  topEl.insertBefore(menuBtn, topEl.querySelector('.tools'));
+  const menuSet = on => { topEl.classList.toggle('menu', on); menuBtn.setAttribute('aria-expanded', String(on)); };
+  menuBtn.addEventListener('click', e => { e.stopPropagation(); menuSet(!topEl.classList.contains('menu')); });
+  document.addEventListener('click', e => { if (topEl.classList.contains('menu') && !e.target.closest('.tools')) menuSet(false); });
+  topEl.querySelector('.tools').addEventListener('click', e => { if (e.target.closest('button')) setTimeout(() => menuSet(false), 0); });
+  const isMob = () => window.innerWidth < 900;
+  [['drawer1', 'tabL'], ['drawer2', 'tabR']].forEach(([d, t]) => {   // кнопка закрытия шторки
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'sheet-x'; x.textContent = '✕'; x.setAttribute('aria-label', 'Закрыть панель');
+    x.addEventListener('click', () => $(t).click()); $(d).querySelector('.dh').appendChild(x);
+  });
+  const keysEl = [1, 2].map(i => $('drawer' + i).querySelector('.keys'));
+  function keysTo(mobile) {   // на телефоне кнопки управления живут над миниатюрами, на ПК — в панели
+    keysEl.forEach((k, i) => {
+      const home = $('drawer' + (i + 1)), box = $('mctl' + (i + 1));
+      if (mobile && k.parentNode !== box) box.appendChild(k);
+      else if (!mobile && k.parentNode !== home) home.insertBefore(k, home.querySelector('.hint'));
+    });
+  }
+  function layoutStage() {
+    const mobile = isMob(), cs = appEl.classList, box = appEl.getBoundingClientRect();
+    const t = Math.ceil(topEl.getBoundingClientRect().bottom - box.top) + 8;
+    keysTo(mobile);
+    const band = mini1El.offsetHeight + 8 + (mobile ? 8 : 14);
+    let b = band, l = 0, r = 0;
+    if (mobile) {
+      const mh = mini1El.offsetHeight, ch = Math.max($('mctl1').offsetHeight, $('mctl2').offsetHeight), bd = 8 + mh + 6 + ch + 6;
+      appEl.style.setProperty('--mini-h', mh + 'px'); appEl.style.setProperty('--band', bd + 'px');
+      appEl.style.setProperty('--sheet-max', Math.max(150, Math.min(window.innerHeight * 0.5, window.innerHeight - t - bd - 250)) + 'px');   // шторка оставляет арене место, чтобы её не сплющивало
+      b = bd + 44; const o = !cs.contains('lc') ? 'drawer1' : !cs.contains('rc') ? 'drawer2' : null; if (o) b = bd + $(o).offsetHeight + 4;
+    } else { if (!cs.contains('lc')) l = $('drawer1').offsetWidth; if (!cs.contains('rc')) r = $('drawer2').offsetWidth; }
+    const st = appEl.style; st.setProperty('--sy-t', t + 'px'); st.setProperty('--sy-b', b + 'px'); st.setProperty('--sy-l', l + 'px'); st.setProperty('--sy-r', r + 'px');
+  }
+  [['tabL', 'lc', 'tabR', 'rc'], ['tabR', 'rc', 'tabL', 'lc']].forEach(([id, cl, oid, ocl]) => {
+    $(id).addEventListener('click', () => { // на телефоне открыта только одна шторка
+      if (isMob() && !appEl.classList.contains(cl) && !appEl.classList.contains(ocl)) $(oid).click();
+      layoutStage();
+    });
+  });
+  mini1El.addEventListener('click', () => { if (isMob()) $('tabL').click(); });
+  document.querySelector('.mini-2').addEventListener('click', () => { if (isMob()) $('tabR').click(); });
+  let layRaf = 0; const layLater = () => { cancelAnimationFrame(layRaf); layRaf = requestAnimationFrame(layoutStage); };
+  window.addEventListener('resize', layLater);
+  if (window.ResizeObserver) {
+    new ResizeObserver(layLater).observe(topEl);
+    let rzRaf = 0; new ResizeObserver(() => { cancelAnimationFrame(rzRaf); rzRaf = requestAnimationFrame(() => { if (view.W && (Math.abs(stage.clientWidth - view.W) > 1 || Math.abs(stage.clientHeight - view.H) > 1)) resize(); }); }).observe(stage);
+  }
+  layoutStage(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutStage);
+
   let last = 0, running = false, humOff = false, lastTs = 0, rawDt = 16.7, prevTs = 0;
   function tick(ts) {
-    if (UI.splash || UI.ency) { // игра на паузе, пока идёт заставка или открыта энциклопедия
+    if (UI.splash || (UI.ency && !demo.on)) { // игра на паузе, пока идёт заставка или открыта энциклопедия (кроме показа в энциклопедии)
       last = 0;
       if (AC && !humOff) { humOff = true; hum.forEach(h => { const t = AC.currentTime; h.g.gain.setTargetAtTime(0, t, 0.05); h.lg.gain.setTargetAtTime(0, t, 0.05); h.ng.gain.setTargetAtTime(0, t, 0.05); }); }
       if (running) requestAnimationFrame(tick);
@@ -2722,22 +3700,23 @@ window.BBN_UI = { splash: true, ency: false };
     if (rawDt < 9.5 && lastTs && ts - lastTs < 13.2) { if (running) requestAnimationFrame(tick); return; }
     lastTs = ts;
     const now = ts / 1000, dt = last ? Math.min(0.05, now - last) : 0.016; last = now;
-    const play = phase === 'play', bot = BOT_ON.v ? botCtl() : null;
-    const c1 = { up: held.has('KeyW') || bt.u1, dn: held.has('KeyS') || bt.d1 };
-    const c2 = bot || { up: held.has('ArrowUp') || bt.u2, dn: held.has('ArrowDown') || bt.d2 };
+    if (demo.on) demoUpdate(dt, now);
+    const play = phase === 'play', bot = !demo.on && BOT_ON.v ? botCtl() : null;
+    const c1 = demo.on ? demo.c1 : { up: held.has('KeyW') || bt.u1, dn: held.has('KeyS') || bt.d1 };
+    const c2 = demo.on ? demo.c2 : (bot || { up: held.has('ArrowUp') || bt.u2, dn: held.has('ArrowDown') || bt.d2 });
     // after a round the winner keeps orbiting, the loser stays where it stopped
     step(pl[0], c1.up, c1.dn, dt, play || (!pl[0].out && pl[0].st > 0));
     step(pl[1], c2.up, c2.dn, dt, play || (!pl[1].out && pl[1].st > 0));
     hitCD = Math.max(0, hitCD - dt);
-    updateDome(pl[0], pl[1], dt); updateDome(pl[1], pl[0], dt); updateMage(pl[0], dt); updateMage(pl[1], dt);
+    updateDome(pl[0], pl[1], dt); updateDome(pl[1], pl[0], dt); updateMage(pl[0], dt); updateMage(pl[1], dt); updateChrono(pl[0], pl[1], dt); updateChrono(pl[1], pl[0], dt);
     if (play) {
       domeBlock(pl[0], pl[1]); domeBlock(pl[1], pl[0]);
       collide();
       pl.forEach(p => {
         const rho = Math.hypot(p.x, p.y);
-        if (!p.out && rho > RMAX + 0.2) { sfx.out(); p.out = true; p.ot = 0; p.fx = p.x / rho * 1.8; p.fy = p.y / rho * 1.8; }
+        if (!demo.on && !p.out && !(A.loop && (p.trk || p.trkE > 0.01)) && rho > (A.loop ? RMAX + 0.2 : RMAX + 0.2)) { sfx.out(); p.out = true; p.ot = 0; p.fx = p.x / rho * 1.8; p.fy = p.y / rho * 1.8; }
       });
-      if (pl.some(p => p.out || p.st <= 0)) endRound();
+      if (!demo.on && pl.some(p => p.out || p.st <= 0)) endRound();
     } else if ((phaseT += dt) > 2.6) {
       if (matchDone) { sc = [0, 0]; matchDone = false; }
       newRound();
@@ -2747,10 +3726,10 @@ window.BBN_UI = { splash: true, ency: false };
       p.bo += ((p.awOn ? AW_SPEED : 1) - p.bo) * Math.min(1, dt * 5);
       if (p.awOn) { p.awT += dt; if (Math.random() < dt * 28) emit(p.x, p.y, 1, p.b.color); }
       if (phase === 'play') p.age += dt;
-      if (BOT_ON.v && p === pl[1] && awReady(p)) { if (p.awBot == null) p.awBot = 2 + Math.random() * 6; p.awBot -= dt; if (p.awBot <= 0) awActivate(p); }
+      if (BOT_ON.v && p === pl[1] && awReady(p)) { if (p.awBot == null) p.awBot = 1.5 + Math.random() * 4; p.awBot -= dt; const _o = pl[0], _c = Math.hypot(_o.x - p.x, _o.y - p.y) < 1.2; if (p.awBot <= 0 && (_c || p.awBot < -5 || p.st < _o.st - 0.1)) awActivate(p); }
       p.trail.push({ x: p.x, y: p.y, t: now });
       if ((p.bf || 0) > 0.5 && Math.random() < dt * 40) emit(p.x, p.y, 1, '#2cd4ff');
-      if ((p.b.bounce || p.b.edgeBoost) && p.spd > 1.4 && Math.random() < dt * 50 * Math.min(1, (p.spd - 1) / 2)) emit(p.x, p.y, 1, Math.random() < 0.5 ? p.b.frame : p.b.color);
+      if ((p.b.bounce || p.b.edgeBoost || p.b.chrono) && p.spd > 1.4 && Math.random() < dt * 50 * Math.min(1, (p.spd - 1) / 2)) emit(p.x, p.y, 1, Math.random() < 0.5 ? (p.b.frame || '#ffe14a') : p.b.color);
       while (p.trail.length && now - p.trail[0].t > TRAIL_LIFE) p.trail.shift();
       if (p.r >= RMAX - 0.002 && p.st > 0) {
         let n = dt * 140; while (n > 0) { if (Math.random() < n) emit((p.r + 0.2) * Math.cos(p.th), (p.r + 0.2) * Math.sin(p.th), 1, p.b.color); n -= 1; }
