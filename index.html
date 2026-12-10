@@ -2272,6 +2272,39 @@ window.BBN_UI = { splash: true, ency: false };
   }
   ['btnAw1', 'btnAw2'].forEach((id, i) => $(id).addEventListener('pointerdown', e => { e.preventDefault(); awActivate(pl[i]); }));
 
+  // Episode 6: the rival's bey shows cracks after the first touch, then breaks into flying shards
+  function drawBroken(p, px, py, lx, ly) {
+    const B = p.brk, R = p.b.blade.radius * view.mm, tn = performance.now(), arg = { bey: p.b, px, py, mm: view.mm, spin: p.spin, leanX: lx, leanY: ly };
+    if (!p.broken) {
+      const g = clamp((tn - B.t0) / 380, 0, 1), sh = view.mm * 0.35 * g;
+      const ox = (Math.random() - 0.5) * 2 * sh, oy = (Math.random() - 0.5) * 2 * sh;
+      ctx.save(); ctx.translate(ox, oy); drawParts(ctx, arg);
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      for (let k = 0; k < 6; k++) {
+        const a0 = B.seed[k] * 6.283, len = R * (0.55 + 0.6 * B.seed[k + 6]) * g;
+        ctx.beginPath(); ctx.moveTo(px, py);
+        let x = px, y = py;
+        for (let j = 1; j <= 5; j++) { const a = a0 + (B.seed[(k + j) % 12] - 0.5) * 0.9, d = len * j / 5; x = px + Math.cos(a) * d; y = py + Math.sin(a) * d * 0.62; ctx.lineTo(x, y); }
+        ctx.strokeStyle = 'rgba(0,0,0,.8)'; ctx.lineWidth = view.mm * 0.9; ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = view.mm * 0.4; ctx.shadowColor = p.b.color; ctx.shadowBlur = view.mm * 2; ctx.stroke(); ctx.shadowBlur = 0;
+      }
+      ctx.restore(); return;
+    }
+    const u = (tn - B.tb) / 1000; if (u > 1.7) return;
+    const N = 6, fade = u > 1.1 ? clamp(1 - (u - 1.1) / 0.6, 0, 1) : 1, e = 1 - Math.exp(-u * 5);
+    for (let k = 0; k < N; k++) {
+      const a0 = (k + B.seed[k] * 0.35) * 6.283 / N, a1 = (k + 1 + B.seed[(k + 1) % N] * 0.35) * 6.283 / N, am = (a0 + a1) / 2;
+      const off = R * (0.8 + 0.9 * B.seed[k + 6]) * e, fall = R * 0.9 * u * u, rot = (B.seed[(k + 3) % 12] - 0.5) * 1.6 * e;
+      ctx.save(); ctx.globalAlpha *= fade;
+      ctx.translate(px + Math.cos(am) * off, py + Math.sin(am) * off * 0.62 + fall); ctx.rotate(rot); ctx.translate(-px, -py);
+      ctx.beginPath(); ctx.moveTo(px + (B.seed[k] - 0.5) * R * 0.15, py + (B.seed[k + 6] - 0.5) * R * 0.1);
+      ctx.lineTo(px + Math.cos(a0) * R * 1.6, py + Math.sin(a0) * R * 1.6);
+      ctx.lineTo(px + Math.cos(am + (B.seed[(k + 5) % 12] - 0.5) * 0.3) * R * 1.05, py + Math.sin(am) * R * 1.05);   // jagged break line
+      ctx.lineTo(px + Math.cos(a1) * R * 1.6, py + Math.sin(a1) * R * 1.6); ctx.closePath(); ctx.clip();
+      drawParts(ctx, arg);
+      ctx.restore();
+    }
+  }
   function drawBey(p) {
     const { x, y } = p, rho = Math.hypot(x, y), phi = Math.atan2(y, x);
     const z = p.out ? Math.max(-view.slab, view.rim + view.S * (0.55 * p.ot - 0.6 * p.ot * p.ot)) : zAt(x, y) + (p.trkE > 0 && p.trkE < 1 ? view.S * A.H * 0.9 * Math.sin(Math.PI * p.trkE) : 0);
@@ -2279,6 +2312,7 @@ window.BBN_UI = { splash: true, ency: false };
     const dxs = view.a * (-Math.cos(phi) + Math.sin(phi)), dys = view.b * (-Math.cos(phi) - Math.sin(phi));
     const L = 0.012 + 0.075 * Math.min(1, rho / RMAX);
     ctx.save(); if (p.out) ctx.globalAlpha = clamp(1.8 - p.ot, 0, 1);
+    if (p.brk) { drawBroken(p, px, py, dxs * L, dys * L); ctx.restore(); return; }
     drawParts(ctx, { bey: p.b, px, py, mm: view.mm, spin: p.spin, leanX: dxs * L, leanY: dys * L });
     if (p.awOn) drawAwake(ctx, { bey: p.b, px, py, mm: view.mm, leanX: dxs * L, leanY: dys * L, now: performance.now() / 1000 });
     ctx.restore();
@@ -2425,6 +2459,7 @@ window.BBN_UI = { splash: true, ency: false };
     // whoever is rammed faster loses more charge; grinding in place barely hurts
     const sa = Math.max(0, -(b.vx * nx + b.vy * ny)), sb = Math.max(0, a.vx * nx + a.vy * ny), k = vn > 0.3 ? 1 : 0.2;
     a.st -= k * (0.02 + 0.05 * Math.min(sa, 3)) * b.b.atk * (b.mg.on ? 1.7 : 1); b.st -= k * (0.02 + 0.05 * Math.min(sb, 3)) * a.b.atk * (a.mg.on ? 1.7 : 1); hitCD = 0.4;
+    if (story.cur && story.cur.breakFoe && !b.brk) { b.brk = { t0: performance.now(), tb: 0, seed: Array.from({ length: 12 }, Math.random) }; sfx.hit(3); }   // Episode 6: the rival's bey cracks on the first touch
     const mx = a.x + nx * d / 2, my = a.y + ny * d / 2;
     emit(mx, my, 8, a.b.color); emit(mx, my, 8, b.b.color);
     [a, b].forEach(q => { if (q.mg.on) { q.mg.on = false; q.mg.edge = 0; sfx.domeOff(); } });
@@ -2738,9 +2773,9 @@ window.BBN_UI = { splash: true, ency: false };
     const L = pl.map(p => p.out || p.st <= 0);
     phase = 'over'; phaseT = 0;
     if (L[0] && L[1]) { banner('Ничья'); sfx.draw(); return; }
-    const w = L[0] ? 1 : 0, how = pl[1 - w].out ? 'Вылет с арены' : 'Остановка';
-    if (!pl[1 - w].out) sfx.stop(); later(sfx.win, 350);
-    sc[w]++; if (sc[w] >= WIN) matchDone = true;
+    const w = L[0] ? 1 : 0, brk = !!pl[1 - w].broken, how = brk ? 'Бей разломан' : pl[1 - w].out ? 'Вылет с арены' : 'Остановка';
+    if (!pl[1 - w].out && !brk) sfx.stop(); later(sfx.win, 350);
+    sc[w] = brk && w === 0 && story.cur && story.cur.breakFoe ? Math.max(WIN, sc[w] + 1) : sc[w] + 1; if (sc[w] >= WIN) matchDone = true;
     banner('Бей ' + (w + 1) + ' (' + pl[w].b.blade.name + ') · ' + how + ' +1' + (matchDone ? ' · победа в матче!' : ''));
     if (matchDone && story.cur && !story.busy) { story.busy = true; const won = w === 0; setTimeout(() => storyEnd(won), 1800); }
   }
@@ -3195,7 +3230,7 @@ window.BBN_UI = { splash: true, ency: false };
   const ARENA_INFO = {
     bowl:   ['Серая чаша с шестигранной сеткой, тёмно-красный крест и тёмно-синие круги.', 'Классическая вогнутая чаша', 'Основание — круглое', 'Арена Episode 1 и Episode 4'],
     x:      ['Тёмно-фиолетовый пол, голубые круги и оранжевый крест.', 'Вогнутая чаша как у Classic Stadium', 'Квадратное основание с оранжевой стрелкой', 'Дизайн арены X'],
-    burst:  ['Почти чёрный пол, красные круги и бирюзовый крест.', 'Чаша больше классической на 12%', 'Квадратное основание со скруглёнными углами', 'Арена Episode 3 и Episode 5'],
+    burst:  ['Почти чёрный пол, красные круги и бирюзовый крест.', 'Чаша больше классической на 12%', 'Квадратное основание со скруглёнными углами', 'Арена Episode 3, Episode 5 и Episode 6'],
     wizard: ['Тёмная серо-зелёная чаша, по полу переливаются бирюзово-зелёные магические круги и руны.', 'Круглое основание с тёмным принтом рунического кольца', 'Рунное кольцо на ободе арены', 'Круг заклинания MageDark по размеру бея'],
     luminous: ['Серо-чёрная чаша в цветах Classic Stadium с белыми полупрозрачными магическими кругами и рунами на полу; вокруг чаши проходит внешняя круговая трасса с высоким бортиком.', 'Круглое основание с тёмным принтом рунического кольца', 'Круговая трасса вокруг борта, магический круг лежит на её покрытии', 'Бей на скорости ×1,5 и выше заскакивает на трассу и едет по ней сколько хочет, а трасса понемногу его ускоряет'],
     grand: ['Тёмная сине-серая чаша в стиле Wizard Stadium: по полу переливаются синие магические круги и руны; вокруг чаши проходит внешняя круговая трасса с высоким бортиком.', 'Копия Luminous Stadium в стиле Wizard Stadium', 'Круглое основание с тёмным принтом рунического кольца', 'Бей на скорости ×1,5 и выше заскакивает на трассу и понемногу разгоняется'],
@@ -3262,7 +3297,7 @@ window.BBN_UI = { splash: true, ency: false };
     '?':     { av: null, col: '#aab4c8' },         // the player
   };
   const STORY = [
-    { id: 1, title: 'Episode 1', arena: 0, icon: 'bowl', me: 'aqua', foe: 'sun_rc2', win: 4, goal: 'Победить в матче', afterOn: 'lose',
+    { id: 1, title: 'Episode 1', arena: 0, icon: 'bowl', me: 'aqua', foe: 'sun_rc2', win: 4, goal: 'Победить в матче', afterOn: 'win',
       info: 'Ваш бей: AquaKnife · Бей Leyla: SunDrive (Re-Color Line)',   // «?» fights with AquaKnife, Leyla with the green SunDrive
       before: [['Leyla', 'Очередной лузер? Ну давай посмотрим, что ты можешь!'], ['?', 'Я покажу на что я способен']],
       after: [['Leyla', 'И ты уверен, что такой как ты достоин быть в топах Японии?'], ['?', 'Ты не лучше, особенно после того как ты обо мне говоришь...'], ['Leyla', 'Так ты же проиграл, смысл мне слушать тебя, слабак!']] },
@@ -3282,6 +3317,10 @@ window.BBN_UI = { splash: true, ency: false };
       info: 'Вы играете за Kipfel (KipFeel) · Бей Leyla: AquaKnife',
       before: [['Kipfel', 'Привет мои Бей-Фанаты! Сегодня очень важный день для меня!'], ['Leyla', 'Ого и какой же!?'], ['Kipfel', 'Первый бой в Бей-Лиге! Только я переживаю...'], ['Leyla', 'Что случилось?'], ['Kipfel', 'Карен, я здесь чтобы отомстить ей... Мой KipFeel остановит её!', { bey: 'kip' }], ['Leyla', 'Давай к делу! Бой сам себя не начнёт!']],
       after: [['Leyla', 'А ты тоже хороша!'], ['Kipfel', 'Спасибо, я старалась выложится по полной!'], ['Leyla', 'Только вот Карен нам всё равно пока что не победить...'], ['Kipfel', 'Это да... Ладно с меня хватит этой Айдол жизни...'], ['Leyla', 'Ты вот так бросишь всё?'], ['Kipfel', 'Мы должны победить Карен, иначе она уничтожит Бейблейд в Японии']] },
+    { id: 6, title: 'Episode 6', important: true, arena: 2, icon: 'burst', me: 'mage', foe: 'cat', win: 2, breakFoe: true, goal: 'Победить Юми (разломать бей соперника 1 ударом)', afterOn: 'win', cast: ['Karen', 'Yumi', 'Mio'],
+      info: 'Вы играете за Karen (MageSpell) · Бей Yumi: CatSlash · от первого касания бей Юми трескается и ломается',
+      before: [['Karen', 'Наставница! Рада тебя видеть!'], ['Yumi', 'Чтобы что? Уничтожить мой бей!?'], ['Karen', 'Ты же знаешь, что я не люблю проигрывать'], ['Yumi', 'Это не повод уничтожать Беи! Мой CatSlash остановит тебя!', { bey: 'cat' }], ['Mio', 'Юми! Победи, пожалуйста!']],
+      after: [['Karen', 'Я... Сделала это!'], ['Yumi', '...'], ['Mio', 'О нет...'], ['Karen', 'МИО! ТЫ СЛЕДУЮЩАЯ!'], ['Yumi', 'Мио не переживай. Я не уйду из Бейблейда!'], ['Mio', 'Скоро полуфинал Бей-Лиги... Надеюсь мы с Лейлой сразимся в Финале...'], ['Yumi', 'Остановите Карен... Любой ценой!']] },
   ];
   try { JSON.parse(localStorage.getItem('bbnStory') || '[]').forEach(id => { story.done[id] = true; }); } catch (_) {}
   const storySave = () => { try { localStorage.setItem('bbnStory', JSON.stringify(Object.keys(story.done).map(Number))); } catch (_) {} };
@@ -3712,6 +3751,7 @@ window.BBN_UI = { splash: true, ency: false };
     if (play) {
       domeBlock(pl[0], pl[1]); domeBlock(pl[1], pl[0]);
       collide();
+      pl.forEach(p => { if (p.brk && !p.broken && performance.now() - p.brk.t0 > 520) { p.broken = true; p.brk.tb = performance.now(); p.st = 0; sfx.domeBreak(); emit(p.x, p.y, 28, p.b.color); emit(p.x, p.y, 16, '#ffffff'); } });   // ...and falls apart
       pl.forEach(p => {
         const rho = Math.hypot(p.x, p.y);
         if (!demo.on && !p.out && !(A.loop && (p.trk || p.trkE > 0.01)) && rho > (A.loop ? RMAX + 0.2 : RMAX + 0.2)) { sfx.out(); p.out = true; p.ot = 0; p.fx = p.x / rho * 1.8; p.fy = p.y / rho * 1.8; }
